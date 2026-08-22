@@ -1,24 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
-
+<html lang="es" data-theme="light">
 <head>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M6F7Q79P');</script>
+<!-- End Google Tag Manager -->
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Juan Chocce - Portfolio</title>
-  <meta name="description" content="Portfolio of Juan Chocce, Data Analyst and Systems Engineer.">
+  <title>Juan Miguel Chocce Puma | Business Intelligence &amp; Commercial Analytics</title>
+  <meta name="description" content="Portafolio profesional de Juan Miguel Chocce Puma, Ingeniero de Sistemas y Especialista en Business Intelligence, Commercial Analytics y Data Engineering.">
 
-  <!-- Fonts -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Icons -->
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-
-  <!-- Main Style -->
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- Blocking Theme Script -->
+  <!-- Blocking Script to prevent Theme Flash of Unstyled Content (FOUC) -->
   <script>
     (function () {
       const savedTheme = localStorage.getItem('theme');
@@ -31,296 +36,499 @@
     })();
   </script>
 </head>
-
 <body>
 
-  <!-- Theme Toggle -->
-  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
-    <i class='bx bx-moon'></i>
-  </button>
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6F7Q79P"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
-  <!-- Language Switch -->
-  <div class="lang-switch">
-    <button class="lang-btn active" data-lang="en">EN</button>
-    <button class="lang-btn" data-lang="es">ES</button>
-  </div>
-
-  <!-- Navigation -->
+  <!-- ==========================================================================
+       A. NAVBAR (Fixed Navigation Bar)
+       ========================================================================== -->
   <header class="header">
-    <nav class="nav container">
-      <ul class="nav__list">
-        <li><a href="#hero" class="nav__link" data-i18n="nav.home">Home</a></li>
-        <li><a href="#about" class="nav__link" data-i18n="nav.about">About</a></li>
-        <li><a href="#resume" class="nav__link" data-i18n="nav.resume">Resume</a></li>
-        <li><a href="#portfolio" class="nav__link" data-i18n="nav.portfolio">Portfolio</a></li>
-        <!-- <li><a href="#services" class="nav__link" data-i18n="nav.services">Services</a></li> -->
-        <li><a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a></li>
-      </ul>
-    </nav>
+    <div class="container nav-container">
+      <a href="#hero" class="logo">
+        <span data-i18n="nav.brand">JUAN CHOCCE</span>
+        <span data-i18n="nav.brandSub">| BI &amp; Analytics</span>
+      </a>
+
+      <nav>
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#hero" class="nav-link" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav.about">Sobre Mí</a></li>
+          <li><a href="#kpis" class="nav-link" data-i18n="nav.kpis">Impacto</a></li>
+          <li><a href="#proyectos" class="nav-link" data-i18n="nav.portfolio">Portafolio</a></li>
+          <li><a href="#resumen" class="nav-link" data-i18n="nav.resume">Trayectoria</a></li>
+          <li><a href="#contacto" class="nav-link" data-i18n="nav.contact">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="control-btn theme-toggle" aria-label="Cambiar Modo Oscuro / Claro" title="Modo Oscuro / Claro">
+          <svg class="icon icon-moon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="lang-switch-group" style="display: flex; gap: 0.25rem;">
+          <button class="control-btn lang-btn active" data-lang="es">ES</button>
+          <button class="control-btn lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Abrir Menú">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section id="hero" class="hero section">
-      <div class="container hero__container">
-        <h1 class="hero__title" data-i18n="hero.title">Juan Chocce</h1>
-        <p class="hero__subtitle" data-i18n="hero.subtitle">I'm a Data Analyst, Systems Engineer, Business Intelligence
-          Analyst</p>
+    <!-- ==========================================================================
+         B. HERO SECTION
+         ========================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge" data-i18n="hero.badge">Disponible para Roles Estratégicos &amp; Consultorías BI</div>
+          <h1 class="hero-title" data-i18n="hero.name">Juan Miguel Chocce Puma</h1>
+          <h2 class="hero-role" data-i18n="hero.role">Ingeniero de Sistemas | Business Intelligence | Commercial Analytics</h2>
+          <p class="hero-description" data-i18n="hero.valueProp">
+            Transformo grandes volúmenes de datos de ventas, mercado e inventarios en estrategias comerciales accionables y optimización de procesos. Especialista en arquitecturas analíticas de alto rendimiento y modelos de toma de decisiones para perfiles C-Level.
+          </p>
 
-        <div class="hero__socials">
-          <a href="https://www.linkedin.com/in/juanchocce/" target="_blank" class="social-link"><i class='bx bxl-linkedin'></i></a>
-          <a href="https://github.com/juanchocce" class="social-link"><i class='bx bxl-github'></i></a>
-          <a href="mailto:juan.choccepuma@gmail.com" class="social-link"><i class='bx bx-envelope'></i></a>
+          <div class="hero-actions">
+            <a href="https://cutt.ly/portafolio-juanchocce" target="_blank" class="btn btn-primary" data-i18n="hero.ctaPrimary">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M19 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H19v-2z" transform="rotate(180 12 12)"/></svg>
+              Explorar Portafolio
+            </a>
+            <a href="https://drive.google.com/drive/folders/1_ZRDQ3CgpuJxyq7S56Wsn4D3bhG5GLA6?usp=sharing" target="_blank" class="btn btn-secondary" data-i18n="hero.ctaSecondary">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+              Descargar CV (PDF)
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://linkedin.com/in/juanchocce" target="_blank" rel="noopener noreferrer" class="social-btn">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span data-i18n="hero.socialLinkedin">LinkedIn</span>
+            </a>
+            <a href="https://github.com/juanchocce" target="_blank" rel="noopener noreferrer" class="social-btn">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              <span data-i18n="hero.socialGithub">GitHub</span>
+            </a>
+            <a href="mailto:juan.choccepuma@gmail.com" class="social-btn">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <span data-i18n="hero.socialEmail">Correo</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about section">
-      <h2 class="section__title" data-i18n="about.title">About</h2>
-      <div class="container about__container">
-        <div class="about__img-wrapper">
-          <img src="assets/img/yo.png" alt="Juan Chocce" class="about__img">
-        </div>
-        <div class="about__content">
-          <h3 class="about__role" data-i18n="about.role">Business Intelligence & Data Analyst</h3>
-          <p data-i18n="about.desc1">Business Intelligence Analyst and Systems Engineer with a strong track record in
-            the Pharmaceutical & Retail sectors.</p>
-          <p data-i18n="about.desc2">Specialist in Data Storytelling: transforming complex data ecosystems into clear
-            commercial strategies, bridging the gap between technology and business.</p>
-          <p data-i18n="about.desc3">Expert in process automation (Python) and visualization (Tableau/Power BI),
-            achieving 60% operational efficiencies.</p>
-          <p data-i18n="about.desc4">Focused on scaling towards Data Science by applying Machine Learning and Web
-            Scraping to empower competitive decision-making.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Facts Section -->
-    <section id="facts" class="facts section">
-      <h2 class="section__title" data-i18n="facts.title">Facts</h2>
+    <!-- ==========================================================================
+         C. SOBRE MÍ (Perfil Estratégico)
+         ========================================================================== -->
+    <section id="about" class="section">
       <div class="container">
-        <p class="section__desc text-center" data-i18n="facts.desc">Throughout my life I have known many tourist places
-          in my country...</p>
+        <div class="title-badge" data-i18n="about.badge">Perfil Profesional</div>
+        <h2 class="section-title" data-i18n="about.title">Sobre Mí</h2>
+        <p class="section-subtitle" data-i18n="about.subtitle">Nexo funcional entre el negocio y la ingeniería de datos</p>
 
-        <div class="facts__grid">
-          <div class="fact-card">
-            <i class='bx bi-emoji-smile'></i>
-            <span>+10 000</span>
-            <p data-i18n="facts.followers">Followers</p>
+        <div class="about-grid">
+          <div class="about-photo-wrapper">
+            <img src="assets/img/yo.png" alt="Juan Miguel Chocce Puma" class="about-photo" onerror="this.src='assets/img/CHOCCE HD T.png'">
           </div>
-          <div class="fact-card">
-            <i class='bx bi-journal-richtext'></i>
-            <span>6</span>
-            <p data-i18n="facts.projects">Projects</p>
-          </div>
-          <div class="fact-card">
-            <i class='bx bi-geo-alt'></i>
-            <span>3</span>
-            <p data-i18n="facts.experience">Years of Experience</p>
+          <div class="about-content">
+            <h3 data-i18n="about.roleTitle">Ingeniero de Sistemas &amp; Especialista en Business Intelligence</h3>
+            <p data-i18n="about.p1">
+              Ingeniero de Sistemas titulado (Quinto Superior) por la UNAC, con más de 3 años de experiencia en Business Intelligence e Inteligencia Comercial. Especializado en el ciclo analítico end-to-end: desde la automatización de flujos y scraping de mercado hasta la construcción de modelos tabulares y dashboards ejecutivos en Power BI y Tableau.
+            </p>
+            <p data-i18n="about.p2">
+              Destaco por articular el nexo funcional entre áreas de negocio (Ventas, Marketing, Supply Chain) y tecnología, liderando proyectos con métricas cuantificables de rentabilidad y eficiencia operativa.
+            </p>
+            <div class="award-badge">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 1L9 9l-8 3 8 3 3 8 3-8 8-3-8-3z"/></svg>
+              <span data-i18n="about.award">Ganador del Premio Anual al Mérito 'Innovación' (Alcon, 2023)</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills section">
-      <h2 class="section__title" data-i18n="skills.title">Skills</h2>
+    <!-- ==========================================================================
+         D. TARJETAS DE IMPACTO CUANTIFICABLE (KPI Highlights)
+         ========================================================================== -->
+    <section id="kpis" class="section" style="background: var(--bg-surface-hover);">
       <div class="container">
-        <div class="skills__grid">
-          <!-- Tech Stack Pills instead of progress bars for modern look -->
-          <span class="skill-pill">Python</span>
-          <span class="skill-pill">SQL Server</span>
-          <span class="skill-pill">Tableau</span>
-          <span class="skill-pill">Power BI</span>
-          <span class="skill-pill">MySQL</span>
-          <span class="skill-pill">Excel</span>
-          <span class="skill-pill">Web Scraping</span>
-          <span class="skill-pill">Google Analytics</span>
-          <span class="skill-pill">Looker Studio</span>
-          <span class="skill-pill">Salesforce</span>
-          <span class="skill-pill">SAP</span>
-          <span class="skill-pill">Veritrade</span>
-          <span class="skill-pill">Pitcher</span>
-          <span class="skill-pill">JavaScript</span>
-          <span class="skill-pill">Git</span>
-          <span class="skill-pill">C#</span>
-          <span class="skill-pill">Alteryx</span>
-        </div>
-      </div>
-    </section>
+        <div class="title-badge" data-i18n="kpis.badge">Resultados Cuantificables</div>
+        <h2 class="section-title" data-i18n="kpis.title">Tarjetas de Impacto Ejecutivos</h2>
+        <p class="section-subtitle" data-i18n="kpis.subtitle">Métricas destacadas obtenidas en proyectos corporativos y analíticos</p>
 
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-      <h2 class="section__title" data-i18n="resume.title">Resume</h2>
-      <div class="container resume__container">
-        <div class="resume__col">
-          <h3 data-i18n="resume.summary">Summary</h3>
-          <div class="resume__item">
-            <h4>Juan Chocce</h4>
-            <p><em>Data Analyst & Systems Engineer</em></p>
-            <ul>
-              <li>Lima, Peru</li>
-              <li>juan.choccepuma@gmail.com</li>
-            </ul>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-number" data-i18n="kpis.kpi1Num">+50M</div>
+            <p class="kpi-text" data-i18n="kpis.kpi1Text">Registros procesados e integrados desde SAP, Salesforce y auditorías de mercado.</p>
           </div>
-
-          <h3 data-i18n="resume.education" >Education</h3>
-          <div class="resume__item">
-            <h4 data-i18n="resume.SI" >Systems Engineer</h4>
-            <h5>2019 - 2023</h5>
-            <p>Universidad Nacional del Callao</p>
+          <div class="kpi-card">
+            <div class="kpi-number" data-i18n="kpis.kpi2Num">60%</div>
+            <p class="kpi-text" data-i18n="kpis.kpi2Text">Optimización en tiempos de procesamiento analítico y consultas SQL/Tableau.</p>
           </div>
-        </div>
-
-        <div class="resume__col">
-          <h3 data-i18n="resume.professional_experience" >Professional Experience</h3>
-          <div class="resume__item">
-            <h4>Business Intelligence Analyst</h4>
-            <h5>Oct 2022 - Present</h5>
-            <p>ALCON Pharmaceutical</p>
-            <ul>
-              <li data-i18n="resume.desc1">Data Engineering: ETL pipelines with Python & SQL.</li>
-              <li data-i18n="resume.desc2">Process Optimization: Improved query times by 40%.</li>
-              <li data-i18n="resume.desc3">Reporting: Tableau dashboards for Sales.</li>
-              <li data-i18n="resume.desc4">Innovation: Web Scraping for medical schedules.</li>
-            </ul>
+          <div class="kpi-card">
+            <div class="kpi-number" data-i18n="kpis.kpi3Num">30%</div>
+            <p class="kpi-text" data-i18n="kpis.kpi3Text">Incremento en la efectividad de priorización para fuerzas de ventas comerciales.</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-number" data-i18n="kpis.kpi4Num">40%</div>
+            <p class="kpi-text" data-i18n="kpis.kpi4Text">Reducción de carga operativa manual mediante desarrollo de software y dashboards.</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-number" data-i18n="kpis.kpi5Num">3+ Años</div>
+            <p class="kpi-text" data-i18n="kpis.kpi5Text">Trayectoria sólida en multinacional farmacéutica y consultoría independiente.</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-number" data-i18n="kpis.kpi6Num">Top 20%</div>
+            <p class="kpi-text" data-i18n="kpis.kpi6Text">Graduado en Quinto Superior &amp; Premio a la Innovación Corporativa.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section (Masonry) -->
-    <section id="portfolio" class="portfolio section">
-      <h2 class="section__title" data-i18n="portfolio.title">Portfolio</h2>
+    <!-- ==========================================================================
+         E. MATRIZ DE COMPETENCIAS TÉCNICAS Y DE NEGOCIO (Skills)
+         ========================================================================== -->
+    <section id="skills" class="section">
       <div class="container">
-        <div class="projects-grid">
-          <!-- Project placeholders to demonstrate Masonry -->
+        <div class="title-badge" data-i18n="skills.badge">Core Competencies</div>
+        <h2 class="section-title" data-i18n="skills.title">Matriz de Competencias Técnicas y de Negocio</h2>
+        <p class="section-subtitle" data-i18n="skills.subtitle">Dominio de tecnologías analíticas, ecosistema comercial y metodologías de aceleración</p>
 
-          <div class="project-card" data-project="medicos">
-            <img src="assets/img/projects/medicos 4.webp" alt="Project 1">
-            <div class="project-info">
-              <h4>Medical Salesforce Optimization: Web Scraping & Analytics</h4>
-              <p>Python / Tableau / SQL</p>
+        <div class="skills-grid">
+          <!-- Card 1 -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box">BI</div>
+              <h3 data-i18n="skills.cat1Title">Business Intelligence &amp; Data Storytelling</h3>
+            </div>
+            <div class="badges-wrapper">
+              <span class="tag-badge">Power BI</span>
+              <span class="tag-badge">Tableau</span>
+              <span class="tag-badge">Modelado Tabular</span>
+              <span class="tag-badge">DAX Complejo</span>
+              <span class="tag-badge">Dashboards Ejecutivos</span>
+              <span class="tag-badge">Looker Studio</span>
+              <span class="tag-badge">KPIs Comerciales y Operativos</span>
             </div>
           </div>
 
-          <div class="project-card" data-project="restaurante">
-            <img src="assets/img/projects/restaurante 3.webp" alt="Project 2">
-            <div class="project-info">
-              <h4>Restaurant ERP System</h4>
-              <p>Python / Flet / Pandas / ReportLab</p>
+          <!-- Card 2 -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box">CA</div>
+              <h3 data-i18n="skills.cat2Title">Commercial Analytics &amp; Ecosistema de Negocio</h3>
+            </div>
+            <div class="badges-wrapper">
+              <span class="tag-badge">Sell-In &amp; Sell-Out</span>
+              <span class="tag-badge">Market Share (IQVIA / Close-Up)</span>
+              <span class="tag-badge">Pricing Analytics</span>
+              <span class="tag-badge">Productividad Territorial</span>
+              <span class="tag-badge">Forecasting</span>
+              <span class="tag-badge">SAP ERP</span>
+              <span class="tag-badge">Salesforce CRM</span>
+              <span class="tag-badge">Veritrade API</span>
             </div>
           </div>
 
-          <div class="project-card" data-project="tinka">
-            <img src="assets/img/projects/tinka 1.webp" alt="Project 3">
-            <div class="project-info">
-              <h4>Tinka-Analytics: Decoding Patterns</h4>
-              <p>Python / Numpy / Pandas / Matplotlib</p>
+          <!-- Card 3 -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box">DE</div>
+              <h3 data-i18n="skills.cat3Title">Data Engineering &amp; Automatización</h3>
+            </div>
+            <div class="badges-wrapper">
+              <span class="tag-badge">SQL Server (T-SQL)</span>
+              <span class="tag-badge">Python (Pandas, NumPy)</span>
+              <span class="tag-badge">Pipelines ETL/ELT</span>
+              <span class="tag-badge">Web Scraping (Playwright, Selenium)</span>
+              <span class="tag-badge">Alteryx</span>
+              <span class="tag-badge">Ingesta Masiva</span>
             </div>
           </div>
 
-          <div class="project-card" data-project="covid">
-            <img src="assets/img/projects/covid 1.webp" alt="Project 4">
-            <div class="project-info">
-              <h4>COVID-19 analysis - Peru</h4>
-              <p>Power BI / SQL Server / Python</p>
+          <!-- Card 4 -->
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box">AI</div>
+              <h3 data-i18n="skills.cat4Title">Aceleración Tech &amp; Metodologías</h3>
+            </div>
+            <div class="badges-wrapper">
+              <span class="tag-badge">AI Pair Programming (Cursor, Antigravity)</span>
+              <span class="tag-badge">Git / GitHub</span>
+              <span class="tag-badge">Scrum / Ágil</span>
+              <span class="tag-badge">Desarrollo UI Desktop (Flet)</span>
+              <span class="tag-badge">Excel Avanzado</span>
             </div>
           </div>
-
-          <div class="project-card" data-project="proyecto unac">
-            <img src="assets/img/projects/proyecto unac 3.webp" alt="Project 5">
-            <div class="project-info">
-              <h4>UNAC Data Analytics - Power BI</h4>
-              <p>Power BI / SQL Server</p>
-            </div>
-          </div>
-
-          <div class="project-card" data-project="Rendimiento-Estudiantil-excel">
-            <img src="assets/img/projects/Rendimiento-Estudiantil-excel.webp" alt="Project 6">
-            <div class="project-info">
-              <h4>UNAC Data Analytics - Excel</h4>
-              <p>Excel</p>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-      <h2 class="section__title" data-i18n="contact.title">Contact</h2>
-      <div class="container contact__container">
-        <div class="contact__info">
-          <div class="info-item">
-            <i class='bx bx-map'></i>
-            <h4 data-i18n="contact.location">Location:</h4>
-            <p>Lima, Peru</p>
+    <!-- ==========================================================================
+         F. PORTAFOLIO DE PROYECTOS (7 Projects Grid with Modal & Carousel)
+         ========================================================================== -->
+    <section id="proyectos" class="section" style="background: var(--bg-surface-hover);">
+      <div class="container">
+        <div class="title-badge" data-i18n="portfolio.badge">Casos de Éxito</div>
+        <h2 class="section-title" data-i18n="portfolio.title">Portafolio de Proyectos Analíticos</h2>
+        <p class="section-subtitle" data-i18n="portfolio.subtitle">Haz clic en cualquier tarjeta para explorar la ficha técnica completa y capturas de pantalla</p>
+
+        <!-- Projects Dynamic Grid -->
+        <div id="projects-grid" class="projects-grid">
+          <!-- Injected via js/projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         G. TRAYECTORIA PROFESIONAL Y EDUCACIÓN (Timeline)
+         ========================================================================== -->
+    <section id="resumen" class="section">
+      <div class="container">
+        <div class="title-badge" data-i18n="resume.badge">Experiencia &amp; Formación</div>
+        <h2 class="section-title" data-i18n="resume.title">Trayectoria Profesional</h2>
+        <p class="section-subtitle" data-i18n="resume.subtitle">Historial comprobado en multinacionales, consultoría e ingeniería</p>
+
+        <div class="timeline-grid">
+          <!-- Column 1: Work Experience -->
+          <div>
+            <h3 class="timeline-column-title">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+              <span data-i18n="resume.colExperience">Experiencia Laboral</span>
+            </h3>
+
+            <div class="timeline-list">
+              <!-- Exp 1 -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-date" data-i18n="resume.exp1Date">Agosto 2025 – Presente</div>
+                  <h4 class="timeline-role" data-i18n="resume.exp1Role">Consultor Independiente en BI &amp; Commercial Analytics</h4>
+                  <div class="timeline-org" data-i18n="resume.exp1Org">Consultoría de Negocio &amp; Proyectos Analíticos | Lima, Perú</div>
+                  <ul class="timeline-bullet-list">
+                    <li data-i18n="resume.exp1Bullet1">Desarrollo de soluciones de inteligencia comercial con Python, Playwright y Power BI, aumentando 30% la efectividad en asignación de fuerza de ventas.</li>
+                    <li data-i18n="resume.exp1Bullet2">Creación de aplicaciones analíticas de escritorio (ERP + BI) reduciendo 40% el trabajo manual operativo.</li>
+                    <li data-i18n="resume.exp1Bullet3">Traducción de requerimientos con stakeholders para entrega de soluciones end-to-end con 25% menor tiempo de respuesta.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Exp 2 -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-date" data-i18n="resume.exp2Date">Octubre 2022 – Julio 2025</div>
+                  <h4 class="timeline-role" data-i18n="resume.exp2Role">Business Intelligence Analyst – Perú &amp; Ecuador</h4>
+                  <div class="timeline-org" data-i18n="resume.exp2Org">ALCON PHARMACEUTICAL (División Vision Care &amp; Surgical) | Lima, Perú</div>
+                  <ul class="timeline-bullet-list">
+                    <li data-i18n="resume.exp2Bullet1">Procesamiento de +50M de registros integrando SAP ERP, Salesforce CRM y auditorías IQVIA/Close-Up en SQL Server, reduciendo 60% los tiempos de consulta.</li>
+                    <li data-i18n="resume.exp2Bullet2">Automatización integral de reportes de Sell-In/Sell-Out en Python y Tableau, mitigando 60% la carga operativa mensual.</li>
+                    <li data-i18n="resume.exp2Bullet3">Implementación del monitoreo de inventarios (SIT) y flujo automatizado de muestras médicas con Alteryx y Pitcher, correlacionando ejecución comercial con ROI.</li>
+                    <li data-i18n="resume.exp2Bullet4">Galardonado con el Premio Anual al Mérito "Innovación" (2023).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Exp 3 -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-date" data-i18n="resume.exp3Date">Abril 2022 – Agosto 2022</div>
+                  <h4 class="timeline-role" data-i18n="resume.exp3Role">Analista de Datos – Practicante</h4>
+                  <div class="timeline-org" data-i18n="resume.exp3Org">Universidad Nacional del Callao | Callao, Perú</div>
+                  <ul class="timeline-bullet-list">
+                    <li data-i18n="resume.exp3Bullet1">Modelado relacional en SQL Server y tableros en Power BI para control de deserción estudiantil, reduciendo 40% la consolidación manual.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="info-item">
-            <i class='bx bx-envelope'></i>
-            <h4 data-i18n="contact.email">Email:</h4>
+
+          <!-- Column 2: Education & Certifications -->
+          <div>
+            <h3 class="timeline-column-title">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+              <span data-i18n="resume.colEducation">Educación &amp; Certificaciones</span>
+            </h3>
+
+            <div class="timeline-list">
+              <!-- Edu 1 -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-date" data-i18n="resume.edu1Date">2019 – 2023</div>
+                  <h4 class="timeline-role" data-i18n="resume.edu1Role">Ingeniería de Sistemas – Titulado (Quinto Superior)</h4>
+                  <div class="timeline-org" data-i18n="resume.edu1Org">Universidad Nacional del Callao (UNAC)</div>
+                </div>
+              </div>
+
+              <!-- Edu 2 -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-date" data-i18n="resume.edu2Date">2026 – En curso</div>
+                  <h4 class="timeline-role" data-i18n="resume.edu2Role">Curso en Machine Learning para la Industria</h4>
+                  <div class="timeline-org" data-i18n="resume.edu2Org">Pontificia Universidad Católica del Perú (PUCP)</div>
+                </div>
+              </div>
+
+              <!-- Edu 3 -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-date" data-i18n="resume.edu3Date">2023</div>
+                  <h4 class="timeline-role" data-i18n="resume.edu3Role">Premio Anual al Mérito "Innovación"</h4>
+                  <div class="timeline-org" data-i18n="resume.edu3Org">ALCON Pharmaceutical</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         H. CONTACTO (Hub Directo Sin Formularios Rotos)
+         ========================================================================== -->
+    <section id="contacto" class="section" style="background: var(--bg-surface-hover);">
+      <div class="container">
+        <div class="title-badge" data-i18n="contact.badge">Contacto Directo</div>
+        <h2 class="section-title" data-i18n="contact.title">Iniciemos la Conversación</h2>
+        <p class="section-subtitle" data-i18n="contact.subtitle">Disponible para roles estratégicos de Business Intelligence, Commercial Analytics y consultorías de alto impacto.</p>
+
+        <div class="contact-cards-grid">
+          <!-- 1. Correo Corporativo -->
+          <div class="contact-card">
+            <div class="contact-icon-box">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.89 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <h4 data-i18n="contact.emailTitle">Correo Corporativo</h4>
             <p>juan.choccepuma@gmail.com</p>
+            <a href="mailto:juan.choccepuma@gmail.com" class="btn btn-primary btn-sm" data-i18n="contact.emailAction">Enviar Mensaje Directo</a>
+          </div>
+
+          <!-- 2. LinkedIn Oficial -->
+          <div class="contact-card">
+            <div class="contact-icon-box">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </div>
+            <h4 data-i18n="contact.linkedinTitle">LinkedIn Oficial</h4>
+            <p>juanchocce</p>
+            <a href="https://linkedin.com/in/juanchocce" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="contact.linkedinAction">Ver Perfil Profesional</a>
+          </div>
+
+          <!-- 3. WhatsApp / Celular -->
+          <div class="contact-card">
+            <div class="contact-icon-box">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.188 8.188 0 0 1-5.82 2.42c-1.5 0-2.97-.39-4.27-1.13l-.31-.18-3.17.83.85-3.09-.2-.32A8.175 8.175 0 0 1 3.7 11.91c0-4.54 3.7-8.24 8.35-8.24m4.55 10.3c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.18-.54.06s-1.05-.39-2-1.23c-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31s-.88.86-.88 2.1.9 2.44 1.03 2.61c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.18-.48-.3z"/></svg>
+            </div>
+            <h4 data-i18n="contact.whatsappTitle">WhatsApp / Celular</h4>
+            <p>+51 941 564 836</p>
+            <a href="https://wa.me/51941564836" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="contact.whatsappAction">Iniciar Chat Directo</a>
+          </div>
+
+          <!-- 4. Repositorios GitHub -->
+          <div class="contact-card">
+            <div class="contact-icon-box">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            </div>
+            <h4 data-i18n="contact.githubTitle">Repositorios GitHub</h4>
+            <p>juanchocce</p>
+            <a href="https://github.com/juanchocce" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="contact.githubAction">Explorar Código</a>
+          </div>
+
+          <!-- 5. Ubicación Base -->
+          <div class="contact-card">
+            <div class="contact-icon-box">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <h4 data-i18n="contact.locationTitle">Ubicación Base</h4>
+            <p data-i18n="contact.locationSub">Lima, Perú (Disponible para Esquemas Remotos / Híbridos)</p>
+            <a href="mailto:juan.choccepuma@gmail.com" class="btn btn-secondary btn-sm" data-i18n="contact.locationAction">Contactar</a>
           </div>
         </div>
-
-        <form class="contact-form">
-          <!-- Honeypot -->
-          <input type="text" name="bot-field" style="display:none">
-
-          <div class="form-group">
-            <input type="text" name="name" placeholder="Your Name" required class="form-input">
-          </div>
-          <div class="form-group">
-            <input type="email" name="email" placeholder="Your Email" required class="form-input">
-          </div>
-          <div class="form-group">
-            <input type="text" name="subject" placeholder="Subject" required class="form-input">
-          </div>
-          <div class="form-group">
-            <textarea name="message" rows="5" placeholder="Message" required class="form-input"></textarea>
-          </div>
-          <div class="text-center">
-            <button type="submit" class="btn btn--primary" data-i18n="contact.btn">Send Message</button>
-          </div>
-        </form>
       </div>
     </section>
 
   </main>
 
-  <!-- Modal Overlay -->
-  <div id="modal-overlay" class="modal-overlay visually-hidden" aria-hidden="true">
-    <div class="modal-content">
-      <button id="modal-close" class="modal-close">&times;</button>
-      <div class="modal-body">
-        <!-- Carousel injected via JS -->
-        <div class="carousel">
-          <div class="carousel-track">
-            <!-- Images -->
-          </div>
-          <button class="carousel-btn prev">&lt;</button>
-          <button class="carousel-btn next">&gt;</button>
+  <!-- ==========================================================================
+       I. FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer.text">&copy; 2026 Juan Miguel Chocce Puma.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       COMPONENTE MODAL & CARRUSEL DE PROYECTOS
+       ========================================================================== -->
+  <div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal-container">
+      <button id="modal-close-btn" class="modal-close-btn" aria-label="Cerrar modal">&times;</button>
+      
+      <!-- Carousel Frame -->
+      <div class="carousel-wrapper">
+        <img id="carousel-img" src="" alt="Project Screenshot" class="carousel-slide-img">
+        <button id="carousel-prev" class="carousel-arrow prev" aria-label="Diapositiva anterior">&lt;</button>
+        <button id="carousel-next" class="carousel-arrow next" aria-label="Diapositiva siguiente">&gt;</button>
+        <div id="carousel-counter" class="carousel-counter">1 / 1</div>
+      </div>
+
+      <!-- Modal Specification Content -->
+      <div class="modal-details">
+        <div class="modal-header-info">
+          <span id="modal-cat" class="modal-cat-tag">Categoría</span>
+          <h3 id="modal-title" class="modal-title">Título del Proyecto</h3>
+        </div>
+
+        <div class="modal-section-block">
+          <h4 data-i18n="portfolio.modalProblem">Problema:</h4>
+          <p id="modal-problem"></p>
+        </div>
+
+        <div class="modal-section-block">
+          <h4 data-i18n="portfolio.modalSolution">Solución:</h4>
+          <p id="modal-solution"></p>
+        </div>
+
+        <div class="modal-section-block">
+          <h4 data-i18n="portfolio.modalImpact">Resultados / Impacto:</h4>
+          <p id="modal-impact"></p>
+        </div>
+
+        <div class="modal-section-block">
+          <h4 data-i18n="portfolio.modalStack">Stack Tecnológico:</h4>
+          <div id="modal-stack-list" class="modal-stack-list"></div>
+        </div>
+
+        <div class="modal-actions">
+          <a id="modal-btn-repo" href="https://github.com/juanchocce" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="portfolio.btnRepo">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            Ver Repositorio
+          </a>
+          <a id="modal-btn-demo" href="https://linkedin.com/in/juanchocce" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="portfolio.btnDemo">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            Ver en LinkedIn / Demo
+          </a>
         </div>
       </div>
     </div>
   </div>
 
-  <footer class="footer">
-    <div class="container text-center">
-      <p>&copy; 2026 Juan Chocce</p>
-    </div>
-  </footer>
-
-  <!-- Main JS -->
+  <!-- Entry Script -->
   <script type="module" src="main.js"></script>
 </body>
-
-
 </html>
-
-
-
-

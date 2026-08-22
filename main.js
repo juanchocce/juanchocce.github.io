@@ -1,23 +1,38 @@
-import { initTheme, setTheme } from './js/theme.js';
+/**
+ * Main Application Entry Point
+ * Initializes Theme, i18n Language, Portfolio Grid, Modal & Mobile Navigation.
+ */
+
+import { initTheme } from './js/theme.js';
 import { initLang } from './js/lang.js';
 import { initProjects } from './js/projects.js';
-import { initForm } from './js/form.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize Modules
-    initTheme();
-    initLang();
-    initProjects();
-    initForm();
+  // Initialize Core System Modules
+  initTheme();
+  initLang();
+  initProjects();
 
-    console.log('Portfolio initialized');
+  // Mobile Navigation Drawer Toggle
+  setupMobileNav();
+
+  console.log('Juan Chocce BI Portfolio initialized cleanly.');
 });
 
-// Immediate Theme Check (to prevent FOUC if script is module but loaded defer)
-// Ideally this part is in head, but we handle the JS initialization here.
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme) {
-    document.documentElement.setAttribute('data-theme', savedTheme);
-} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    document.documentElement.setAttribute('data-theme', 'dark');
+function setupMobileNav() {
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const navLinks = document.getElementById('nav-links');
+
+  if (mobileBtn && navLinks) {
+    mobileBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('mobile-open');
+    });
+
+    // Close menu when clicking any nav link
+    navLinks.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('mobile-open');
+      });
+    });
+  }
 }

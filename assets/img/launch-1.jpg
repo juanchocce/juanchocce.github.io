@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="100%" height="100%" fill="#0f172a"/>
+  <rect x="40" y="40" width="720" height="420" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="70" y="90" fill="#3b82f6" font-family="system-ui, sans-serif" font-size="24" font-weight="bold">Launch Analytics - Systane Ultra</text>
+  <text x="70" y="120" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Supply Chain &amp; Demand Forecasting Dashboard (3,000+ Stores)</text>
+
+  <rect x="70" y="150" width="200" height="100" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="90" y="185" fill="#94a3b8" font-size="12" font-family="system-ui, sans-serif">Target Stores</text>
+  <text x="90" y="225" fill="#38bdf8" font-size="28" font-weight="bold" font-family="system-ui, sans-serif">3,000+</text>
+
+  <rect x="290" y="150" width="200" height="100" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="310" y="185" fill="#94a3b8" font-size="12" font-family="system-ui, sans-serif">Initial Distribution</text>
+  <text x="310" y="225" fill="#4ade80" font-size="28" font-weight="bold" font-family="system-ui, sans-serif">5,000 units</text>
+
+  <rect x="510" y="150" width="220" height="100" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="530" y="185" fill="#94a3b8" font-size="12" font-family="system-ui, sans-serif">Commercial Rotation</text>
+  <text x="530" y="225" fill="#f59e0b" font-size="28" font-weight="bold" font-family="system-ui, sans-serif">75%</text>
+
+  <path d="M 70 410 L 170 360 L 270 380 L 370 310 L 470 330 L 570 270 L 730 250" fill="none" stroke="#3b82f6" stroke-width="4"/>
+  <path d="M 70 410 L 170 360 L 270 380 L 370 310 L 470 330 L 570 270 L 730 250 L 730 420 L 70 420 Z" fill="rgba(59, 130, 246, 0.15)"/>
+</svg>
