@@ -128,7 +128,7 @@ export const translations = {
       locationAction: "Contactar"
     },
     footer: {
-      text: "© 2026 Juan Miguel Chocce Puma. Diseñado para rendimiento, claridad analítica y toma de decisiones."
+      text: "© 2026 Juan Miguel Chocce Puma."
     }
   },
   en: {
@@ -255,7 +255,7 @@ export const translations = {
       locationAction: "Get in Touch"
     },
     footer: {
-      text: "© 2026 Juan Miguel Chocce Puma. Built for performance, analytical clarity, and decision-making."
+      text: "© 2026 Juan Miguel Chocce Puma."
     }
   }
 };
