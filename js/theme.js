@@ -1,24 +1,48 @@
 /**
- * Theme Module: Light / Dark mode switcher with localStorage persistence.
+ * Theme Module — Dual Warm Charcoal / Paper switcher (V4)
+ * Respects OS prefers-color-scheme until user explicitly toggles; updates aria-pressed.
  */
 
-export function initTheme() {
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  
-  // Set initial theme state from document or default to light
-  const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-  applyTheme(currentTheme);
+import { updateAriaLabels } from './lang.js';
 
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const activeTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(newTheme);
-    });
+function applyTheme(theme, persist = false) {
+  const safeTheme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', safeTheme);
+
+  if (persist) {
+    localStorage.setItem('theme', safeTheme);
   }
+
+  const toggleBtn = document.getElementById('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.setAttribute('aria-pressed', String(safeTheme === 'dark'));
+  }
+
+  updateAriaLabels();
 }
 
-export function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
+export function initTheme() {
+  const savedTheme = localStorage.getItem('theme');
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const initialTheme = savedTheme || (mediaQuery.matches ? 'dark' : 'light');
+
+  // Apply initial state WITHOUT overwriting localStorage
+  applyTheme(initialTheme, false);
+
+  const toggleBtn = document.getElementById('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const active = document.documentElement.getAttribute('data-theme');
+      applyTheme(active === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
+  // Follow OS changes automatically only if user has not set a manual preference
+  if (mediaQuery && typeof mediaQuery.addEventListener === 'function') {
+    mediaQuery.addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        applyTheme(e.matches ? 'dark' : 'light', false);
+      }
+    });
+  }
 }

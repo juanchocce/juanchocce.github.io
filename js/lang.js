@@ -1,311 +1,442 @@
 /**
- * Internationalization (i18n) Module (ES / EN)
- * Complete text dictionary for dynamic language switching.
+ * Internationalization (i18n) Module — Full ES / EN Parity (V4)
+ * Uses textContent strictly on leaf [data-i18n] elements (never destroys nested SVGs).
  */
 
 export const translations = {
   es: {
+    meta: {
+      title: "Juan Miguel Chocce Puma | Business Intelligence & Commercial Analytics",
+      description: "Portafolio de Juan Miguel Chocce Puma, Ingeniero de Sistemas especialista en Business Intelligence, Commercial Analytics y Data Science (SQL Server, Python, Power BI, Tableau) sobre +50M de registros en Perú y Ecuador.",
+      cvHref: "assets/cv/Juan_Chocce_CV_ES.pdf"
+    },
+    a11y: {
+      skipToContent: "Saltar al contenido principal",
+      themeToDark: "Cambiar a modo oscuro",
+      themeToLight: "Cambiar a modo claro",
+      openMenu: "Abrir menú de navegación",
+      closeMenu: "Cerrar menú de navegación",
+      closeModal: "Cerrar caso técnico",
+      prevSlide: "Captura anterior",
+      nextSlide: "Captura siguiente"
+    },
     nav: {
       brand: "JUAN CHOCCE",
-      brandSub: "| BI & Analytics",
-      home: "Inicio",
-      about: "Sobre Mí",
-      kpis: "Impacto",
-      portfolio: "Portafolio",
-      resume: "Trayectoria",
+      brandSub: "BI · Analytics",
+      projects: "Proyectos",
+      experience: "Trayectoria",
+      stack: "Stack",
       contact: "Contacto"
     },
     hero: {
-      badge: "Disponible para Roles Estratégicos & Consultorías BI",
+      eyebrow: "LIMA, PERÚ · REMOTO / HÍBRIDO",
       name: "Juan Miguel Chocce Puma",
-      role: "Ingeniero de Sistemas | Business Intelligence | Commercial Analytics",
-      valueProp: "Transformo grandes volúmenes de datos de ventas, mercado e inventarios en estrategias comerciales accionables y optimización de procesos. Especialista en arquitecturas analíticas de alto rendimiento y modelos de toma de decisiones para perfiles C-Level.",
-      ctaPrimary: "Explorar Portafolio",
+      role: "Ingeniero de Sistemas · Business Intelligence & Commercial Analytics",
+      valueProp: "Más de 4 años diseñando modelos dimensionales, pipelines ETL y analítica comercial en entornos multinacionales (Perú y Ecuador). Especialista en SQL Server, Python, Power BI y Tableau sobre +50 millones de registros.",
+      ctaPrimary: "Explorar proyectos",
       ctaSecondary: "Descargar CV (PDF)",
       socialLinkedin: "LinkedIn",
       socialGithub: "GitHub",
-      socialEmail: "Correo"
+      socialEmail: "Email",
+      portraitCaption: "Quinto Superior UNAC · Premio Innovación Alcon 2023 · ML PUCP (20/20)"
     },
-    about: {
-      badge: "Perfil Profesional",
-      title: "Sobre Mí",
-      subtitle: "Nexo funcional entre el negocio y la ingeniería de datos",
-      roleTitle: "Ingeniero de Sistemas & Especialista en Business Intelligence",
-      p1: "Ingeniero de Sistemas titulado (Quinto Superior) por la UNAC, con más de 3 años de experiencia en Business Intelligence e Inteligencia Comercial. Especializado en el ciclo analítico end-to-end: desde la automatización de flujos y scraping de mercado hasta la construcción de modelos tabulares y dashboards ejecutivos en Power BI y Tableau.",
-      p2: "Destaco por articular el nexo funcional entre áreas de negocio (Ventas, Marketing, Supply Chain) y tecnología, liderando proyectos con métricas cuantificables de rentabilidad y eficiencia operativa.",
-      award: "Ganador del Premio Anual al Mérito 'Innovación' (Alcon, 2023)"
+    impact: {
+      srTitle: "Impacto Cuantificable",
+      m1: "Registros SAP, Salesforce & IQVIA modelados",
+      m2: "Tiempo ETL T-SQL (25 -> 10 min) y Tableau LOD (5 -> 2 min)",
+      m3: "Margen comercial protegido (Veritrade Perú & Ecuador)",
+      m4: "Especialización ML PUCP · Quinto Superior UNAC"
     },
-    kpis: {
-      badge: "Resultados Cuantificables",
-      title: "Tarjetas de Impacto Ejecutivos",
-      subtitle: "Métricas destacadas obtenidas en proyectos corporativos y analíticos",
-      kpi1Num: "+50M",
-      kpi1Text: "Registros procesados e integrados desde SAP, Salesforce y auditorías de mercado.",
-      kpi2Num: "60%",
-      kpi2Text: "Optimización en tiempos de procesamiento analítico y consultas SQL/Tableau.",
-      kpi3Num: "30%",
-      kpi3Text: "Incremento en la efectividad de priorización para fuerzas de ventas comerciales.",
-      kpi4Num: "40%",
-      kpi4Text: "Reducción de carga operativa manual mediante desarrollo de software y dashboards.",
-      kpi5Num: "3+ Años",
-      kpi5Text: "Trayectoria sólida en multinacional farmacéutica y consultoría independiente.",
-      kpi6Num: "Top 20%",
-      kpi6Text: "Graduado en Quinto Superior & Premio a la Innovación Corporativa."
-    },
-    skills: {
-      badge: "Core Competencies",
-      title: "Matriz de Competencias Técnicas y de Negocio",
-      subtitle: "Dominio de tecnologías analíticas, ecosistema comercial y metodologías de aceleración",
-      cat1Title: "Business Intelligence & Data Storytelling",
-      cat2Title: "Commercial Analytics & Ecosistema de Negocio",
-      cat3Title: "Data Engineering & Automatización",
-      cat4Title: "Aceleración Tech & Metodologías"
-    },
-    portfolio: {
-      badge: "Casos de Éxito",
-      title: "Portafolio de Proyectos Analíticos",
-      subtitle: "Haz clic en cualquier tarjeta para explorar la ficha técnica completa y capturas de pantalla",
-      viewDetail: "Ver Detalle y Capturas",
-      modalProblem: "Problema:",
-      modalSolution: "Solución:",
-      modalImpact: "Resultados / Impacto:",
-      modalStack: "Stack Tecnológico:",
-      btnRepo: "Ver Repositorio",
-      btnDemo: "Ver en LinkedIn / Demo"
+    projects: {
+      eyebrow: "Casos de Estudio & Sistemas",
+      title: "Portafolio de Proyectos",
+      lead: "Arquitecturas analíticas, inteligencia comercial corporativa y productos de ciencia de datos auditados con métricas reales.",
+      filterAll: "Todos (11)",
+      filterBi: "BI & Commercial",
+      filterDs: "Data Science & ML",
+      filterEng: "Producto & Ingeniería",
+      tierFeatured: "Casos Destacados",
+      tierLab: "Laboratorio Técnico & Sistemas",
+      viewCase: "Ver caso técnico ->",
+      ndaTag: "CASO CORPORATIVO · NDA",
+      saasTag: "ARQUITECTURA SAAS",
+      ndaNote: "Por acuerdos de confidencialidad corporativa no se publican capturas de pantalla internas. Se documenta la arquitectura, el flujo de datos y los resultados auditados.",
+      saasNote: "Ficha técnica y flujo de arquitectura sin capturas con datos de clientes reales para resguardar privacidad operativa."
     },
     resume: {
-      badge: "Experiencia & Formación",
-      title: "Trayectoria Profesional",
-      subtitle: "Historial comprobado en multinacionales, consultoría e ingeniería",
+      eyebrow: "Historial Profesional",
+      title: "Trayectoria & Formación",
+      lead: "Experiencia en multinacional farmacéutica, consultoría de datos y formación continua en ciencia de datos aplicada.",
       colExperience: "Experiencia Laboral",
-      colEducation: "Educación & Certificaciones",
-      exp1Date: "Agosto 2025 – Presente",
-      exp1Role: "Consultor Independiente en BI & Commercial Analytics",
-      exp1Org: "Consultoría de Negocio & Proyectos Analíticos | Lima, Perú",
-      exp1Bullet1: "Desarrollo de soluciones de inteligencia comercial con Python, Playwright y Power BI, aumentando 30% la efectividad en asignación de fuerza de ventas.",
-      exp1Bullet2: "Creación de aplicaciones analíticas de escritorio (ERP + BI) reduciendo 40% el trabajo manual operativo.",
-      exp1Bullet3: "Traducción de requerimientos con stakeholders para entrega de soluciones end-to-end con 25% menor tiempo de respuesta.",
-
-      exp2Date: "Octubre 2022 – Julio 2025",
-      exp2Role: "Business Intelligence Analyst – Perú & Ecuador",
-      exp2Org: "ALCON PHARMACEUTICAL (División Vision Care & Surgical) | Lima, Perú",
-      exp2Bullet1: "Procesamiento de +50M de registros integrando SAP ERP, Salesforce CRM y auditorías IQVIA/Close-Up en SQL Server, reduciendo 60% los tiempos de consulta.",
-      exp2Bullet2: "Automatización integral de reportes de Sell-In/Sell-Out en Python y Tableau, mitigando 60% la carga operativa mensual.",
-      exp2Bullet3: "Implementación del monitoreo de inventarios (SIT) y flujo automatizado de muestras médicas con Alteryx y Pitcher, correlacionando ejecución comercial con ROI.",
-      exp2Bullet4: "Galardonado con el Premio Anual al Mérito 'Innovación' (2023).",
-
-      exp3Date: "Abril 2022 – Agosto 2022",
-      exp3Role: "Analista de Datos – Practicante",
-      exp3Org: "Universidad Nacional del Callao | Callao, Perú",
-      exp3Bullet1: "Modelado relacional en SQL Server y tableros en Power BI para control de deserción estudiantil, reduciendo 40% la consolidación manual.",
-
-      edu1Date: "2019 – 2023",
-      edu1Role: "Ingeniería de Sistemas – Titulado (Quinto Superior)",
+      colEducation: "Formación, Certificaciones & Reconocimientos",
+      exp1Role: "Consultor Principal de Business Intelligence & Data Science",
+      exp1Date: "Ago 2025 - Presente",
+      exp1Org: "Consultoría Independiente · Lima, Perú",
+      exp1B1: "Diseño y despliegue de MedTargeting Perú (v9.1.0-mvp) integrando 1.19M de registros auditados (SUSALUD, RENIPRESS e IQVIA DDD), pronóstico LightGBM Walk-Forward (84.25% fiabilidad) y optimización territorial (-96.2% dispersión en Lima, -80.6% tiempo de planificación).",
+      exp1B2: "Arquitectura del ecosistema LegalTech 3-en-1 para Poma Consultores Legales sobre 20 tablas PostgreSQL 17 con RLS/RBAC (+120 expedientes activos), reduciendo latencia SQL en -90% y auditoría de plazos SINOE en -66.7%.",
+      exp1B3: "Desarrollo de plataformas analíticas, ERP gastronómico (+1,200 órdenes/mes, quiebres de 15% a < 2%) y SaaS financiero PropTech (liquidación mensual de 4 h a 15 min, -93.8%).",
+      exp2Role: "Business Intelligence Analyst (Perú & Ecuador)",
+      exp2Date: "Oct 2022 - Jul 2025",
+      exp2Org: "Alcon Pharmaceutical · Vision Care & Surgical",
+      exp2B1: "Optimización de pipelines ETL en SQL Server (T-SQL) sobre +50M de registros (SAP ERP, Salesforce CRM, IQVIA/Close-Up), reduciendo tiempos de ejecución de 25 a 10 minutos (-60%).",
+      exp2B2: "Rediseño de modelos analíticos y cálculos Tableau LOD reduciendo latencia ejecutiva de 5 a 2 minutos (-60%) para dirección comercial de Perú y Ecuador.",
+      exp2B3: "Automatización de reportes Sell-Out para 14 cadenas farmacéuticas (-81% esfuerzo manual) integrada con auditorías IQVIA (DDD/PM/PBS), Close-Up, Pitcher e inventarios SIT.",
+      exp2B4: "Reactivación de Global Trade Intelligence (Veritrade, ingesta -97%, +8.5% margen protegido en 12 líneas) y liderazgo analítico en el lanzamiento de Systane Ultra Sin Preservantes (75% rotación Q1, 0% quiebres en +3,000 puntos de venta y S&OP).",
+      exp3Role: "Analista de Datos (Prácticas Preprofesionales)",
+      exp3Date: "Abr 2022 - Ago 2022",
+      exp3Org: "Universidad Nacional del Callao (UNAC) · Callao, Perú",
+      exp3B1: "Modelado relacional 3NF en SQL Server para +15,000 expedientes (5 cohortes, 2018-2022), depurando 95% de inconsistencias (error de 12.4% a 0.6%) y reduciendo la entrega de reportes Power BI de 5 días a 1 día (-80%).",
+      edu1Role: "Titulado en Ingeniería de Sistemas",
+      edu1Date: "2019 - 2023",
       edu1Org: "Universidad Nacional del Callao (UNAC)",
-
-      edu2Date: "2026 – En curso",
-      edu2Role: "Curso en Machine Learning para la Industria",
-      edu2Org: "Pontificia Universidad Católica del Perú (PUCP)",
-
-      edu3Date: "2023",
-      edu3Role: "Premio Anual al Mérito 'Innovación'",
-      edu3Org: "ALCON Pharmaceutical"
+      edu1Badge: "Quinto Superior (Top 20%)",
+      edu2Role: "Especialización en Machine Learning para la Industria",
+      edu2Date: "Oct 2026",
+      edu2Org: "PUCP / FABRICUM · Certificado Oficial",
+      edu2Badge: "Completado · Nota 20.00 / 20.00",
+      edu3Role: "Bootcamp de Ciencia de Datos con Python (34 h)",
+      edu3Date: "Sep - Dic 2026",
+      edu3Org: "Women in DataLab",
+      edu4Role: "NASA International Space Apps Challenge (Sede Lima)",
+      edu4Date: "Nov 2026",
+      edu4Org: "Participación oficial · Equipo Pentanet (nasat.space)",
+      edu5Role: "Premio Anual al Mérito \"Innovación\"",
+      edu5Date: "2023",
+      edu5Org: "Alcon Pharmaceutical (Perú & Ecuador)",
+      edu6Role: "Idiomas",
+      edu6Date: "ES / EN",
+      edu6Note: "Español (Nativo) · Inglés (Intermedio B1)"
+    },
+    stack: {
+      eyebrow: "Capacidades Técnicas",
+      title: "Stack & Dominio Funcional",
+      lead: "Tecnologías analíticas, bases de datos, modelado estadístico y ecosistema comercial aplicados en producción.",
+      row1Title: "BI & Visualización",
+      r1t1: "Power BI",
+      r1t2: "DAX",
+      r1t3: "Power Query (M)",
+      r1t4: "Tableau (LOD)",
+      r1t5: "Looker Studio",
+      r1t6: "Plotly 3D",
+      r1t7: "Deck.gl / MapLibre",
+      r1t8: "Storytelling Ejecutivo",
+      row2Title: "Datos, SQL & Geoespacial",
+      r2t1: "SQL Server (T-SQL, Window Functions, CTEs)",
+      r2t2: "PostgreSQL 17",
+      r2t3: "Supabase (RLS/RBAC)",
+      r2t4: "DuckDB",
+      r2t5: "BigQuery",
+      r2t6: "Modelado Kimball (Estrella)",
+      r2t7: "Uber H3",
+      r2t8: "GeoPandas / cKDTree",
+      row3Title: "Python, Ingeniería & ML",
+      r3t1: "Python 3.12",
+      r3t2: "Pandas / NumPy / SciPy",
+      r3t3: "LightGBM / XGBoost / Scikit-Learn",
+      r3t4: "Walk-Forward Anti-Leakage",
+      r3t5: "Playwright",
+      r3t6: "FastAPI",
+      r3t7: "Alteryx",
+      r3t8: "Docker / Cloud Run / Pytest",
+      row4Title: "Analítica Comercial & Web",
+      r4t1: "SAP ERP",
+      r4t2: "Salesforce CRM",
+      r4t3: "Pitcher",
+      r4t4: "IQVIA (DDD/PM/PBS) & Close-Up",
+      r4t5: "Sell-In / Sell-Out",
+      r4t6: "Market Share",
+      r4t7: "S&OP / SIT",
+      r4t8: "Next.js 14 / TypeScript / SEO-GEO"
     },
     contact: {
-      badge: "Contacto Directo",
+      eyebrow: "Contacto Directo",
       title: "Iniciemos la Conversación",
-      subtitle: "Disponible para roles estratégicos de Business Intelligence, Commercial Analytics y consultorías de alto impacto.",
-      emailTitle: "Correo Corporativo",
-      emailAction: "Enviar Mensaje Directo",
-      linkedinTitle: "LinkedIn Oficial",
-      linkedinAction: "Ver Perfil Profesional",
-      whatsappTitle: "WhatsApp / Celular",
-      whatsappAction: "Iniciar Chat Directo",
-      githubTitle: "Repositorios GitHub",
-      githubAction: "Explorar Código",
-      locationTitle: "Ubicación Base",
-      locationSub: "Lima, Perú (Disponible para Esquemas Remotos / Híbridos)",
-      locationAction: "Contactar"
+      lead: "Lima, Perú · Disponible para roles Senior en BI, Commercial Analytics y consultorías especializadas (Remoto / Híbrido).",
+      emailTitle: "Email Directo",
+      emailAction: "Enviar correo",
+      copyAction: "Copiar",
+      copiedAction: "Copiado",
+      linkedinTitle: "LinkedIn",
+      linkedinAction: "Ver perfil",
+      githubTitle: "GitHub",
+      githubAction: "Explorar repositorios",
+      whatsappTitle: "WhatsApp",
+      whatsappAction: "Iniciar chat"
+    },
+    modal: {
+      problem: "Problema",
+      architecture: "Arquitectura & Solución",
+      impact: "Impacto Cuantificable",
+      stack: "Stack Tecnológico",
+      btnRepo: "Repositorio GitHub",
+      btnDemo: "Demo en vivo",
+      versionMvp: "MVP v9.1 (Streamlit)",
+      versionV1: "v1 (Power BI)"
     },
     footer: {
-      text: "© 2026 Juan Miguel Chocce Puma."
+      copy: "© 2026 Juan Miguel Chocce Puma · Lima, Perú"
     }
   },
   en: {
+    meta: {
+      title: "Juan Miguel Chocce Puma | Business Intelligence & Commercial Analytics",
+      description: "Portfolio of Juan Miguel Chocce Puma, Systems Engineer specializing in Business Intelligence, Commercial Analytics, and Data Science (SQL Server, Python, Power BI, Tableau) across 50M+ records in Peru and Ecuador.",
+      cvHref: "assets/cv/Juan_Chocce_CV_EN.pdf"
+    },
+    a11y: {
+      skipToContent: "Skip to main content",
+      themeToDark: "Switch to dark mode",
+      themeToLight: "Switch to light mode",
+      openMenu: "Open navigation menu",
+      closeMenu: "Close navigation menu",
+      closeModal: "Close technical case study",
+      prevSlide: "Previous screenshot",
+      nextSlide: "Next screenshot"
+    },
     nav: {
       brand: "JUAN CHOCCE",
-      brandSub: "| BI & Analytics",
-      home: "Home",
-      about: "About Me",
-      kpis: "Impact",
-      portfolio: "Portfolio",
-      resume: "Experience",
+      brandSub: "BI · Analytics",
+      projects: "Projects",
+      experience: "Experience",
+      stack: "Stack",
       contact: "Contact"
     },
     hero: {
-      badge: "Available for Strategic Roles & BI Consulting",
+      eyebrow: "LIMA, PERU · REMOTE / HYBRID",
       name: "Juan Miguel Chocce Puma",
-      role: "Systems Engineer | Business Intelligence | Commercial Analytics",
-      valueProp: "I transform high-volume sales, market, and inventory data into actionable business strategies and process optimization. Specialist in high-performance analytics architectures and executive decision-making models for C-Level leadership.",
-      ctaPrimary: "Explore Portfolio",
+      role: "Systems Engineer · Business Intelligence & Commercial Analytics",
+      valueProp: "4+ years designing dimensional models, ETL pipelines, and commercial analytics in multinational environments (Peru & Ecuador). Specialist in SQL Server, Python, Power BI, and Tableau across 50M+ records.",
+      ctaPrimary: "Explore projects",
       ctaSecondary: "Download CV (PDF)",
       socialLinkedin: "LinkedIn",
       socialGithub: "GitHub",
-      socialEmail: "Email"
+      socialEmail: "Email",
+      portraitCaption: "UNAC Top 20% Honors · Alcon Innovation Award 2023 · PUCP ML (20/20)"
     },
-    about: {
-      badge: "Professional Profile",
-      title: "About Me",
-      subtitle: "Functional bridge between business strategy and data engineering",
-      roleTitle: "Systems Engineer & Business Intelligence Specialist",
-      p1: "Licensed Systems Engineer (Top 20% Honors) from UNAC, with over 3 years of experience in Business Intelligence and Commercial Analytics. Specialized in the end-to-end analytics lifecycle: from workflow automation and market scraping to tabular modeling and executive dashboards in Power BI and Tableau.",
-      p2: "I excel at articulating the functional link between business units (Sales, Marketing, Supply Chain) and tech teams, leading projects with quantifiable profitability and operational efficiency metrics.",
-      award: "Winner of the Annual Merit Award 'Innovation' (Alcon, 2023)"
+    impact: {
+      srTitle: "Quantifiable Impact",
+      m1: "SAP, Salesforce & IQVIA records modeled",
+      m2: "T-SQL ETL time (25 -> 10 min) & Tableau LOD (5 -> 2 min)",
+      m3: "Commercial margin protected (Veritrade Peru & Ecuador)",
+      m4: "PUCP Machine Learning Specialization · UNAC Top 20%"
     },
-    kpis: {
-      badge: "Quantifiable Results",
-      title: "Executive Impact Highlights",
-      subtitle: "Key metrics achieved across corporate and analytics initiatives",
-      kpi1Num: "+50M",
-      kpi1Text: "Records processed and integrated from SAP, Salesforce, and market audits.",
-      kpi2Num: "60%",
-      kpi2Text: "Optimization in analytical processing times and SQL/Tableau queries.",
-      kpi3Num: "30%",
-      kpi3Text: "Increase in targeting and coverage effectiveness for sales forces.",
-      kpi4Num: "40%",
-      kpi4Text: "Reduction in manual operational workload through custom software & dashboards.",
-      kpi5Num: "3+ Years",
-      kpi5Text: "Solid track record in pharmaceutical multinational and independent consulting.",
-      kpi6Num: "Top 20%",
-      kpi6Text: "Graduated with Academic Honors & Corporate Innovation Award Winner."
-    },
-    skills: {
-      badge: "Core Competencies",
-      title: "Technical & Business Skills Matrix",
-      subtitle: "Mastery of analytical technologies, commercial ecosystem, and tech acceleration tools",
-      cat1Title: "Business Intelligence & Data Storytelling",
-      cat2Title: "Commercial Analytics & Business Ecosystem",
-      cat3Title: "Data Engineering & Automation",
-      cat4Title: "Tech Acceleration & Methodologies"
-    },
-    portfolio: {
-      badge: "Case Studies",
-      title: "Analytics Portfolio Projects",
-      subtitle: "Click on any project card to open full technical specifications and screenshot carousel",
-      viewDetail: "View Details & Screenshots",
-      modalProblem: "Problem:",
-      modalSolution: "Solution:",
-      modalImpact: "Results / Impact:",
-      modalStack: "Tech Stack:",
-      btnRepo: "View Repository",
-      btnDemo: "View on LinkedIn / Demo"
+    projects: {
+      eyebrow: "Case Studies & Systems",
+      title: "Project Portfolio",
+      lead: "Analytical architectures, corporate commercial intelligence, and data science products audited with verified metrics.",
+      filterAll: "All (11)",
+      filterBi: "BI & Commercial",
+      filterDs: "Data Science & ML",
+      filterEng: "Product & Engineering",
+      tierFeatured: "Featured Case Studies",
+      tierLab: "Technical Lab & Systems",
+      viewCase: "View case study ->",
+      ndaTag: "CORPORATE CASE · NDA",
+      saasTag: "SAAS ARCHITECTURE",
+      ndaNote: "Due to corporate confidentiality agreements, internal screenshots are not published. Architecture, data flow, and audited results are documented below.",
+      saasNote: "Technical specification and architecture flow presented without client-data screenshots to preserve operational privacy."
     },
     resume: {
-      badge: "Experience & Education",
-      title: "Professional Background",
-      subtitle: "Proven track record across multinational, consulting, and engineering environments",
+      eyebrow: "Professional Record",
+      title: "Experience & Education",
+      lead: "Track record across multinational pharma, data consulting, and continuous applied data science education.",
       colExperience: "Work Experience",
-      colEducation: "Education & Certifications",
-      exp1Date: "August 2025 – Present",
-      exp1Role: "Independent BI & Commercial Analytics Consultant",
-      exp1Org: "Business Consulting & Analytics Projects | Lima, Peru",
-      exp1Bullet1: "Developed commercial intelligence solutions using Python, Playwright, and Power BI, boosting sales force allocation effectiveness by 30%.",
-      exp1Bullet2: "Built desktop analytics apps (ERP + BI), reducing manual operational work by 40%.",
-      exp1Bullet3: "Translated stakeholder requirements into end-to-end data products with 25% faster turnaround time.",
-
-      exp2Date: "October 2022 – July 2025",
-      exp2Role: "Business Intelligence Analyst – Peru & Ecuador",
-      exp2Org: "ALCON PHARMACEUTICAL (Vision Care & Surgical Division) | Lima, Peru",
-      exp2Bullet1: "Processed +50M records integrating SAP ERP, Salesforce CRM, and IQVIA/Close-Up audits in SQL Server, reducing query response times by 60%.",
-      exp2Bullet2: "Automated Sell-In/Sell-Out reporting end-to-end with Python and Tableau, eliminating 60% of monthly operational burden.",
-      exp2Bullet3: "Implemented inventory monitoring (SIT) and automated medical sampling workflows with Alteryx & Pitcher, linking commercial execution to ROI.",
-      exp2Bullet4: "Awarded the Corporate Annual Merit Award 'Innovation' (2023).",
-
-      exp3Date: "April 2022 – August 2022",
+      colEducation: "Education, Certifications & Awards",
+      exp1Role: "Principal Business Intelligence & Data Science Consultant",
+      exp1Date: "Aug 2025 - Present",
+      exp1Org: "Independent Consulting · Lima, Peru",
+      exp1B1: "Designed and deployed MedTargeting Peru (v9.1.0-mvp) integrating 1.19M audited records (SUSALUD, RENIPRESS, IQVIA DDD), Walk-Forward LightGBM forecasting (84.25% reliability), and territory optimization (-96.2% dispersion in Lima, -80.6% planning time).",
+      exp1B2: "Architected the 3-in-1 LegalTech ecosystem for Poma Consultores Legales on 20 PostgreSQL 17 tables with RLS/RBAC (120+ active case files), cutting SQL latency by -90% and SINOE deadline audits by -66.7%.",
+      exp1B3: "Built analytical platforms, a hospitality ERP (+1,200 orders/month, stockouts down from 15% to < 2%), and a PropTech financial SaaS (monthly settlement cut from 4 h to 15 min, -93.8%).",
+      exp2Role: "Business Intelligence Analyst (Peru & Ecuador)",
+      exp2Date: "Oct 2022 - Jul 2025",
+      exp2Org: "Alcon Pharmaceutical · Vision Care & Surgical",
+      exp2B1: "Optimized SQL Server (T-SQL) ETL pipelines across 50M+ records (SAP ERP, Salesforce CRM, IQVIA/Close-Up), cutting execution runtime from 25 to 10 minutes (-60%).",
+      exp2B2: "Redesigned analytical models and Tableau LOD calculations, cutting executive query latency from 5 to 2 minutes (-60%) for Peru and Ecuador commercial leadership.",
+      exp2B3: "Automated Sell-Out reporting across 14 pharmacy chains (-81% manual effort), integrated with IQVIA (DDD/PM/PBS), Close-Up, Pitcher, and SIT inventory monitoring.",
+      exp2B4: "Rebuilt Global Trade Intelligence (Veritrade, -97% ingestion time, +8.5% gross margin protected across 12 lines) and led analytics for the Systane Ultra Preservative-Free launch (75% Q1 sell-through, 0% stockouts across 3,000+ POS and S&OP).",
       exp3Role: "Data Analyst Intern",
-      exp3Org: "National University of Callao | Callao, Peru",
-      exp3Bullet1: "Designed relational models in SQL Server and Power BI dashboards to track student retention, decreasing manual data consolidation by 40%.",
-
-      edu1Date: "2019 – 2023",
-      edu1Role: "Systems Engineering Degree (Top 20% Honors)",
+      exp3Date: "Apr 2022 - Aug 2022",
+      exp3Org: "National University of Callao (UNAC) · Callao, Peru",
+      exp3B1: "Built a 3NF relational schema in SQL Server for 15,000+ records (5 cohorts, 2018-2022), cleansing 95% of inconsistencies (error rate 12.4% -> 0.6%) and cutting Power BI report delivery from 5 days to 1 day (-80%).",
+      edu1Role: "B.S. in Systems Engineering (Licensed)",
+      edu1Date: "2019 - 2023",
       edu1Org: "National University of Callao (UNAC)",
-
-      edu2Date: "2026 – Ongoing",
-      edu2Role: "Machine Learning for Industry Course",
-      edu2Org: "Pontifical Catholic University of Peru (PUCP)",
-
-      edu3Date: "2023",
-      edu3Role: "Annual Merit Award 'Innovation'",
-      edu3Org: "ALCON Pharmaceutical"
+      edu1Badge: "Top 20% Academic Honors",
+      edu2Role: "Machine Learning for Industry Specialization",
+      edu2Date: "Oct 2026",
+      edu2Org: "PUCP / FABRICUM · Official Certificate",
+      edu2Badge: "Completed · Grade 20.00 / 20.00",
+      edu3Role: "Data Science with Python Bootcamp (34 h)",
+      edu3Date: "Sep - Dec 2026",
+      edu3Org: "Women in DataLab",
+      edu4Role: "NASA International Space Apps Challenge (Lima)",
+      edu4Date: "Nov 2026",
+      edu4Org: "Official participant · Team Pentanet (nasat.space)",
+      edu5Role: "Annual Merit Award \"Innovation\"",
+      edu5Date: "2023",
+      edu5Org: "Alcon Pharmaceutical (Peru & Ecuador)",
+      edu6Role: "Languages",
+      edu6Date: "ES / EN",
+      edu6Note: "Spanish (Native) · English (Intermediate B1)"
+    },
+    stack: {
+      eyebrow: "Technical Capabilities",
+      title: "Stack & Functional Domain",
+      lead: "Analytical technologies, databases, statistical modeling, and commercial ecosystems deployed in production.",
+      row1Title: "BI & Visualization",
+      r1t1: "Power BI",
+      r1t2: "DAX",
+      r1t3: "Power Query (M)",
+      r1t4: "Tableau (LOD)",
+      r1t5: "Looker Studio",
+      r1t6: "Plotly 3D",
+      r1t7: "Deck.gl / MapLibre",
+      r1t8: "Executive Storytelling",
+      row2Title: "Data, SQL & Geospatial",
+      r2t1: "SQL Server (T-SQL, Window Functions, CTEs)",
+      r2t2: "PostgreSQL 17",
+      r2t3: "Supabase (RLS/RBAC)",
+      r2t4: "DuckDB",
+      r2t5: "BigQuery",
+      r2t6: "Kimball Star Schema",
+      r2t7: "Uber H3",
+      r2t8: "GeoPandas / cKDTree",
+      row3Title: "Python, Engineering & ML",
+      r3t1: "Python 3.12",
+      r3t2: "Pandas / NumPy / SciPy",
+      r3t3: "LightGBM / XGBoost / Scikit-Learn",
+      r3t4: "Walk-Forward Anti-Leakage",
+      r3t5: "Playwright",
+      r3t6: "FastAPI",
+      r3t7: "Alteryx",
+      r3t8: "Docker / Cloud Run / Pytest",
+      row4Title: "Commercial Analytics & Web",
+      r4t1: "SAP ERP",
+      r4t2: "Salesforce CRM",
+      r4t3: "Pitcher",
+      r4t4: "IQVIA (DDD/PM/PBS) & Close-Up",
+      r4t5: "Sell-In / Sell-Out",
+      r4t6: "Market Share",
+      r4t7: "S&OP / SIT",
+      r4t8: "Next.js 14 / TypeScript / SEO-GEO"
     },
     contact: {
-      badge: "Direct Contact",
-      title: "Let's Start a Conversation",
-      subtitle: "Available for strategic Business Intelligence, Commercial Analytics roles, and high-impact consulting.",
-      emailTitle: "Corporate Email",
-      emailAction: "Send Direct Email",
-      linkedinTitle: "Official LinkedIn",
-      linkedinAction: "View Professional Profile",
-      whatsappTitle: "WhatsApp / Phone",
-      whatsappAction: "Start Direct Chat",
-      githubTitle: "GitHub Repositories",
-      githubAction: "Explore Code",
-      locationTitle: "Base Location",
-      locationSub: "Lima, Peru (Available for Remote / Hybrid Work)",
-      locationAction: "Get in Touch"
+      eyebrow: "Direct Contact",
+      title: "Start a Conversation",
+      lead: "Lima, Peru · Available for Senior BI, Commercial Analytics roles, and specialized consulting (Remote / Hybrid).",
+      emailTitle: "Direct Email",
+      emailAction: "Send email",
+      copyAction: "Copy",
+      copiedAction: "Copied",
+      linkedinTitle: "LinkedIn",
+      linkedinAction: "View profile",
+      githubTitle: "GitHub",
+      githubAction: "Explore repositories",
+      whatsappTitle: "WhatsApp",
+      whatsappAction: "Start chat"
+    },
+    modal: {
+      problem: "Problem",
+      architecture: "Architecture & Solution",
+      impact: "Quantifiable Impact",
+      stack: "Tech Stack",
+      btnRepo: "GitHub Repository",
+      btnDemo: "Live Demo",
+      versionMvp: "MVP v9.1 (Streamlit)",
+      versionV1: "v1 (Power BI)"
     },
     footer: {
-      text: "© 2026 Juan Miguel Chocce Puma."
+      copy: "© 2026 Juan Miguel Chocce Puma · Lima, Peru"
     }
   }
 };
 
-export function initLang() {
-  const currentLang = localStorage.getItem('lang') || 'es';
-  setLanguage(currentLang);
+export function getLang() {
+  const saved = localStorage.getItem('lang');
+  return saved === 'en' ? 'en' : 'es';
+}
 
-  const langButtons = document.querySelectorAll('.lang-btn');
-  langButtons.forEach(btn => {
+export function t(path, lang = getLang()) {
+  const dict = translations[lang] || translations.es;
+  return path.split('.').reduce((acc, part) => (acc && part in acc ? acc[part] : null), dict);
+}
+
+export function initLang() {
+  const initialLang = getLang();
+  setLanguage(initialLang, false);
+
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const selectedLang = btn.getAttribute('data-lang');
-      setLanguage(selectedLang);
+      const selected = btn.getAttribute('data-lang');
+      if (selected === 'es' || selected === 'en') {
+        setLanguage(selected, true);
+      }
     });
   });
 }
 
-export function setLanguage(lang) {
-  localStorage.setItem('lang', lang);
-  document.documentElement.setAttribute('lang', lang);
+export function setLanguage(lang, persist = true) {
+  const safeLang = lang === 'en' ? 'en' : 'es';
+  if (persist) {
+    localStorage.setItem('lang', safeLang);
+  }
+  document.documentElement.setAttribute('lang', safeLang);
 
-  // Update button active UI
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    if (btn.getAttribute('data-lang') === lang) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
+  // Update language buttons
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    const isActive = btn.getAttribute('data-lang') === safeLang;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
   });
 
-  // Update DOM elements with data-i18n
-  const dict = translations[lang] || translations.es;
-  const elements = document.querySelectorAll('[data-i18n]');
+  // Update document title & description
+  const metaTitle = t('meta.title', safeLang);
+  if (metaTitle) document.title = metaTitle;
 
-  elements.forEach(el => {
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const descValue = t('meta.description', safeLang);
+  if (metaDesc && descValue) metaDesc.setAttribute('content', descValue);
+
+  // Update CV download link for selected language
+  const cvBtn = document.getElementById('cv-download-btn');
+  const cvHref = t('meta.cvHref', safeLang);
+  if (cvBtn && cvHref) cvBtn.setAttribute('href', cvHref);
+
+  // Translate leaf nodes via textContent (never clobbers SVG icons)
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
-    const value = getNestedValue(dict, key);
-    if (value) {
-      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-        el.placeholder = value;
-      } else {
-        el.innerHTML = value;
-      }
+    const value = t(key, safeLang);
+    if (value !== null) {
+      el.textContent = value;
     }
   });
 
-  // Trigger custom event so projects module re-renders project cards/modal if needed
-  window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang } }));
+  // Update dynamic aria-labels on icon buttons
+  updateAriaLabels(safeLang);
+
+  window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: safeLang } }));
 }
 
-function getNestedValue(obj, path) {
-  return path.split('.').reduce((prev, curr) => (prev ? prev[curr] : null), obj);
+export function updateAriaLabels(lang = getLang()) {
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeBtn.setAttribute('aria-label', t(isDark ? 'a11y.themeToLight' : 'a11y.themeToDark', lang));
+  }
+
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  if (menuBtn) {
+    const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-label', t(expanded ? 'a11y.closeMenu' : 'a11y.openMenu', lang));
+  }
+
+  const closeModalBtn = document.getElementById('modal-close-btn');
+  if (closeModalBtn) closeModalBtn.setAttribute('aria-label', t('a11y.closeModal', lang));
+
+  const prevBtn = document.getElementById('carousel-prev');
+  if (prevBtn) prevBtn.setAttribute('aria-label', t('a11y.prevSlide', lang));
+
+  const nextBtn = document.getElementById('carousel-next');
+  if (nextBtn) nextBtn.setAttribute('aria-label', t('a11y.nextSlide', lang));
 }

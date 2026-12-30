@@ -1,0 +1,23 @@
+# Documentos internos, playbooks y reportes de auditoría
+playbook-proyectos.md
+PLAYBOOK_*.md
+AGENTS.md
+*_REPORT.md
+AUDITORIA_*.md
+.agents/
+
+# Variables de entorno y secretos
+.env
+.env.*
+
+# Editores, sistema operativo y temporales
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Python cache
+__pycache__/
+*.pyc

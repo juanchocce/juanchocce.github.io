@@ -1,81 +1,48 @@
----
+# Portafolio Profesional V4 | Juan Miguel Chocce Puma
 
-# 🚀 Professional Portfolio | Juan Chocce
+Sitio estático de portafolio profesional enfocado en **Business Intelligence, Commercial Analytics, Data Science e Ingeniería de Datos**, publicado en GitHub Pages sin frameworks ni dependencias externas.
 
-Bienvenido al repositorio de mi sitio web personal. Este proyecto es una vitrina interactiva que resume mi trayectoria como **Ingeniero de Sistemas** y **Analista de Business Intelligence**, destacando mi enfoque en la transformación de datos complejos en estrategias comerciales claras.
-
----
-
-<img width="1366" height="768" alt="1" src="https://github.com/juanchocce/juanchocce.github.io/blob/main/cv.png" />
-
-## 🌟 Características del Proyecto
-
-Este portafolio fue diseñado pensando en la experiencia del usuario y la eficiencia técnica:
-
-* **🌓 Modo Dual (Dark/Light):** Implementación de un switch de tema con persistencia mediante `localStorage` para una visualización cómoda en cualquier entorno.
-* **🌐 Soporte Multi-idioma:** Sistema dinámico que permite alternar la interfaz completa entre **Español** e **Inglés**.
-* **📱 Diseño Responsivo:** Estructura adaptativa optimizada para dispositivos móviles, tablets y escritorios utilizando **CSS Moderno (Flexbox & Grid)**.
-* **📊 Visualización de Proyectos:** Galería estilo *masonry* para destacar dashboards de Power BI, Tableau y scripts de Python.
-* **✉️ Formulario de Contacto:** Integración de validación funcional y protección básica (honeypot) para comunicación directa.
+- **Sitio en vivo:** [juanchocce.github.io](https://juanchocce.github.io/)
+- **LinkedIn:** [linkedin.com/in/juanchocce](https://www.linkedin.com/in/juanchocce/)
+- **Email:** [juan.choccepuma@gmail.com](mailto:juan.choccepuma@gmail.com)
 
 ---
 
-## 🛠️ Stack Tecnológico
+## Características de la Arquitectura V4
 
-| Categoría | Herramientas |
-| --- | --- |
-| **Frontend** | HTML5, CSS3 (Variables & Slate Palette), JavaScript (ES6+ Modules) |
-| **Data & BI** | Python (Automatización/Scraping), SQL Server, Tableau, Power BI |
-| **DevOps** | Git, GitHub Pages (Hosting) |
+- **HTML5 + CSS3 + JavaScript Vanilla (ES6 Modules):** Cero bundlers, cero `npm`, cero frameworks.
+- **Sistema Dual-Theme Editorial ("Warm Charcoal + Paper"):** Modo Claro (`#F6F5F2` / `#FFFFFF`) y Modo Oscuro cálido de 4 niveles (`#12100E` / `#1C1917` / `#24201D` / `#2F2A26`), verificado sobre WCAG AA/AAA, con respeto automático a `prefers-color-scheme`.
+- **Soporte Bilingüe Completo (`ES / EN`):** Diccionario centralizado en `js/lang.js` con paridad total (incluyendo metadatos, stack técnico, filtros, modal y enlace dinámico de descarga de CV en PDF).
+- **Portafolio Modular de 11 Casos Técnicos (`js/data/projects.js`):**
+  - **4 Casos Destacados (`featured`):** MedTargeting Perú MVP v9.1 (+ galería v1 Power BI), Global Trade Intelligence (Veritrade, NDA), Launch Analytics Systane Ultra (NDA) y Poma Consultores Legales (LegalTech 3-en-1).
+  - **7 Laboratorio Técnico & Sistemas (`lab`):** NASAt .SPACE (NASA Space Apps), Tinka Analytics, Observatorio Sísmico del Perú, UNAC Data Analytics, COVID-19 Perú (MINSA), Plataforma Comercial/ERP Gastronómico y FamBill PropTech.
+- **Accesibilidad y SEO Técnico:** Navegación por teclado con `:focus-visible`, modal accesible (`role="dialog"`, focus trap, `Escape`, `ArrowLeft`/`ArrowRight`), encabezados semánticos sin saltos, OpenGraph, Twitter Cards, `robots.txt`, `sitemap.xml` y JSON-LD `@graph`.
 
 ---
 
-## 📂 Estructura del Repositorio
-
-El código sigue una arquitectura modular para facilitar el mantenimiento:
+## Estructura del Repositorio
 
 ```text
-├── assets/             # Recursos estáticos (Imágenes de proyectos y perfil)
-├── js/                 # Módulos JS (Temas, lenguajes, proyectos y formularios)
-├── index.html          # Estructura semántica principal
-├── style.css           # Estilos globales y diseño de temas (Light/Dark)
-└── main.js             # Orquestador y punto de entrada de la aplicación
-
+├── index.html                   # Documento semántico principal y metadatos SEO/JSON-LD
+├── style.css                    # Sistema de diseño dual-theme (IBM Plex Serif/Sans/Mono)
+├── main.js                      # Orquestador ES Modules (tema, idioma, proyectos, nav, copia email)
+├── robots.txt                   # Directivas de rastreo para buscadores
+├── sitemap.xml                  # Mapa del sitio canónico
+├── .nojekyll                    # Desactiva procesamiento Jekyll en GitHub Pages
+├── .gitignore                   # Exclusión de archivos locales, borradores y reportes internos
+├── js/
+│   ├── data/projects.js         # Fuente única de verdad bilingüe de los 11 proyectos
+│   ├── lang.js                  # Motor i18n ES/EN y paridad completa
+│   ├── projects.js              # Renderizado de grillas, filtros y modal/carrusel accesible
+│   └── theme.js                 # Controlador Light/Dark sincronizado con el SO
+└── assets/
+    ├── cv/                      # Carpeta para Juan_Chocce_CV_ES.pdf y Juan_Chocce_CV_EN.pdf
+    └── img/
+        ├── brand/               # favicon.svg y og-image.webp (1200x630)
+        ├── profile/             # avatar.webp optimizado (800x800)
+        └── projects/<slug>/     # Capturas WebP normalizadas en minúsculas (01.webp..NN.webp)
 ```
 
 ---
 
-## 📈 Resumen Profesional
-
-Soy un **Ingeniero de Sistemas** (UNAC) con **3 años de experiencia** enfocados en el análisis de datos y la inteligencia de negocios. Mi trayectoria incluye:
-
-* **Análisis Estratégico:** Experiencia en sectores Farmacéutico y Retail, transformando ecosistemas de datos en decisiones competitivas.
-* **Optimización Técnica:** Especialista en automatización con **Python**, logrando mejorar tiempos de respuesta en consultas de bases de datos hasta en un **40%**.
-* **Visualización:** Creación de dashboards de alto impacto en **Tableau** y **Power BI** para el seguimiento de ventas y métricas clave.
-
----
-
-## 🚀 Cómo Visualizarlo
-
-Puedes ver el resultado final desplegado en:
-👉 **[juanchocce.github.io](https://juanchocce.github.io/)**
-
-Si deseas explorar el código localmente:
-
-1. Clona el repositorio: `git clone https://github.com/juanchocce/juanchocce.github.io.git`
-2. Abre `index.html` en tu navegador.
-
----
-
-## 📧 Contacto
-
-* **LinkedIn:** [linkedin.com/in/juanchocce/](https://www.linkedin.com/in/juanchocce/)
-* **Email:** [juan.choccepuma@gmail.com](mailto:juan.choccepuma@gmail.com)
-
----
-
-© 2026 Juan Chocce. Construido con enfoque en datos y pasión por la tecnología.
-
----
-
-
+© 2026 Juan Miguel Chocce Puma · Lima, Perú.
