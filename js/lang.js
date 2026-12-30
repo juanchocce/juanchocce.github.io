@@ -43,7 +43,7 @@ export const translations = {
     impact: {
       srTitle: "Impacto Cuantificable",
       m1: "Registros SAP, Salesforce & IQVIA modelados",
-      m2: "Tiempo ETL T-SQL (25 -> 10 min) y Tableau LOD (5 -> 2 min)",
+      m2: "Tiempo ETL T-SQL (25\u00A0→\u00A010\u00A0min) y Tableau LOD (5\u00A0→\u00A02\u00A0min)",
       m3: "Margen comercial protegido (Veritrade Perú & Ecuador)",
       m4: "Especialización ML PUCP · Quinto Superior UNAC"
     },
@@ -57,7 +57,7 @@ export const translations = {
       filterEng: "Producto & Ingeniería",
       tierFeatured: "Casos Destacados",
       tierLab: "Laboratorio Técnico & Sistemas",
-      viewCase: "Ver caso técnico ->",
+      viewCase: "Ver caso técnico →",
       ndaTag: "CASO CORPORATIVO · NDA",
       saasTag: "ARQUITECTURA SAAS",
       ndaNote: "Por acuerdos de confidencialidad corporativa no se publican capturas de pantalla internas. Se documenta la arquitectura, el flujo de datos y los resultados auditados.",
@@ -169,7 +169,8 @@ export const translations = {
       impact: "Impacto Cuantificable",
       stack: "Stack Tecnológico",
       btnRepo: "Repositorio GitHub",
-      btnDemo: "Demo en vivo",
+      btnDemo: "Ver demo",
+      btnSite: "Sitio en vivo",
       versionMvp: "MVP v9.1 (Streamlit)",
       versionV1: "v1 (Power BI)"
     },
@@ -216,7 +217,7 @@ export const translations = {
     impact: {
       srTitle: "Quantifiable Impact",
       m1: "SAP, Salesforce & IQVIA records modeled",
-      m2: "T-SQL ETL time (25 -> 10 min) & Tableau LOD (5 -> 2 min)",
+      m2: "T-SQL ETL time (25\u00A0→\u00A010\u00A0min) & Tableau LOD (5\u00A0→\u00A02\u00A0min)",
       m3: "Commercial margin protected (Veritrade Peru & Ecuador)",
       m4: "PUCP Machine Learning Specialization · UNAC Top 20%"
     },
@@ -230,7 +231,7 @@ export const translations = {
       filterEng: "Product & Engineering",
       tierFeatured: "Featured Case Studies",
       tierLab: "Technical Lab & Systems",
-      viewCase: "View case study ->",
+      viewCase: "View case study →",
       ndaTag: "CORPORATE CASE · NDA",
       saasTag: "SAAS ARCHITECTURE",
       ndaNote: "Due to corporate confidentiality agreements, internal screenshots are not published. Architecture, data flow, and audited results are documented below.",
@@ -258,7 +259,7 @@ export const translations = {
       exp3Role: "Data Analyst Intern",
       exp3Date: "Apr 2022 - Aug 2022",
       exp3Org: "National University of Callao (UNAC) · Callao, Peru",
-      exp3B1: "Built a 3NF relational schema in SQL Server for 15,000+ records (5 cohorts, 2018-2022), cleansing 95% of inconsistencies (error rate 12.4% -> 0.6%) and cutting Power BI report delivery from 5 days to 1 day (-80%).",
+      exp3B1: "Built a 3NF relational schema in SQL Server for 15,000+ records (5 cohorts, 2018-2022), cleansing 95% of inconsistencies (error rate 12.4%\u00A0→\u00A00.6%) and cutting Power BI report delivery from 5 days to 1 day (-80%).",
       edu1Role: "B.S. in Systems Engineering (Licensed)",
       edu1Date: "2019 - 2023",
       edu1Org: "National University of Callao (UNAC)",
@@ -342,7 +343,8 @@ export const translations = {
       impact: "Quantifiable Impact",
       stack: "Tech Stack",
       btnRepo: "GitHub Repository",
-      btnDemo: "Live Demo",
+      btnDemo: "Live demo",
+      btnSite: "Live site",
       versionMvp: "MVP v9.1 (Streamlit)",
       versionV1: "v1 (Power BI)"
     },

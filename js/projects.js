@@ -28,22 +28,28 @@ function getActiveImages(project) {
   return Array.isArray(project.images) ? project.images : [];
 }
 
+function setVisible(el, visible) {
+  if (!el) return;
+  el.hidden = !visible;
+  el.classList.toggle('is-hidden', !visible);
+}
+
 function renderArchFlowHtml(steps = []) {
   return steps
     .map((step, i) => {
-      const arrow = i < steps.length - 1 ? '<span class="arch-arrow" aria-hidden="true">-&gt;</span>' : '';
+      const arrow = i < steps.length - 1 ? '<span class="arch-arrow" aria-hidden="true">→</span>' : '';
       return `<span class="arch-node">${escapeHtml(step)}</span>${arrow}`;
     })
     .join('');
 }
 
-function renderProjectCard(project, lang) {
+function renderProjectCard(project, lang, isWideLab = false) {
   const title = project.title[lang] || project.title.es;
   const subtitle = project.subtitle[lang] || project.subtitle.es;
   const category = project.category[lang] || project.category.es;
   const period = project.period[lang] || project.period.es;
   const hasImages = Array.isArray(project.images) && project.images.length > 0;
-  const viewLabel = t('projects.viewCase', lang) || 'Ver caso técnico ->';
+  const viewLabel = t('projects.viewCase', lang) || 'Ver caso técnico →';
 
   let headerHtml = '';
   if (hasImages) {
@@ -64,53 +70,44 @@ function renderProjectCard(project, lang) {
     const tagText = project.isConfidential
       ? t('projects.ndaTag', lang)
       : t('projects.saasTag', lang);
-    const topKpis = (project.kpis || []).slice(0, 2);
-    const kpiHtml = topKpis
-      .map(
-        (kpi) => `
-          <div>
-            <span class="arch-kpi-val">${escapeHtml(kpi.value)}</span>
-            <span class="arch-kpi-lbl">${escapeHtml(kpi.label[lang] || kpi.label.es)}</span>
-          </div>
-        `
-      )
-      .join('');
+    const contextText =
+      (project.archContext && (project.archContext[lang] || project.archContext.es)) || category;
 
     headerHtml = `
       <div class="project-arch-cover">
         <span class="arch-tag">${escapeHtml(tagText)}</span>
         <div class="arch-flow">${renderArchFlowHtml(project.archFlow || [])}</div>
-        <div class="arch-kpis">${kpiHtml}</div>
+        <p class="arch-context">${escapeHtml(contextText)}</p>
       </div>
     `;
   }
 
-  const bodyKpisHtml = hasImages
-    ? `
-      <div class="project-kpis">
-        ${(project.kpis || [])
-          .slice(0, 2)
-          .map(
-            (kpi) => `
-              <div>
-                <span class="project-kpi-val">${escapeHtml(kpi.value)}</span>
-                <span class="project-kpi-lbl">${escapeHtml(kpi.label[lang] || kpi.label.es)}</span>
-              </div>
-            `
-          )
-          .join('')}
-      </div>
-    `
-    : '';
+  const bodyKpisHtml = `
+    <div class="project-kpis">
+      ${(project.kpis || [])
+        .slice(0, 2)
+        .map(
+          (kpi) => `
+            <div>
+              <span class="project-kpi-val">${escapeHtml(kpi.value)}</span>
+              <span class="project-kpi-lbl">${escapeHtml(kpi.label[lang] || kpi.label.es)}</span>
+            </div>
+          `
+        )
+        .join('')}
+    </div>
+  `;
 
-  const visibleStack = project.stack.slice(0, 4);
+  const visibleStack = project.stack.slice(0, 3);
   const extraCount = project.stack.length - visibleStack.length;
   const stackHtml =
     visibleStack.map((item) => `<span class="chip">${escapeHtml(item)}</span>`).join('') +
     (extraCount > 0 ? `<span class="chip chip-more">+${extraCount}</span>` : '');
 
+  const cardClass = isWideLab ? 'project-card project-card-wide' : 'project-card';
+
   return `
-    <article class="project-card" data-project-id="${escapeHtml(project.id)}">
+    <article class="${cardClass}" data-project-id="${escapeHtml(project.id)}">
       ${headerHtml}
       <div class="project-body">
         <div class="project-meta">
@@ -150,15 +147,18 @@ function renderProjects() {
   const countLab = document.getElementById('count-lab');
 
   if (tierFeatured && gridFeatured && countFeatured) {
-    tierFeatured.hidden = featured.length === 0;
+    setVisible(tierFeatured, featured.length > 0);
     countFeatured.textContent = String(featured.length).padStart(2, '0');
-    gridFeatured.innerHTML = featured.map((p) => renderProjectCard(p, lang)).join('');
+    gridFeatured.innerHTML = featured.map((p) => renderProjectCard(p, lang, false)).join('');
   }
 
   if (tierLab && gridLab && countLab) {
-    tierLab.hidden = lab.length === 0;
+    setVisible(tierLab, lab.length > 0);
     countLab.textContent = String(lab.length).padStart(2, '0');
-    gridLab.innerHTML = lab.map((p) => renderProjectCard(p, lang)).join('');
+    const useWideLead = activeFilter === 'all' && lab.length === 7;
+    gridLab.innerHTML = lab
+      .map((p, idx) => renderProjectCard(p, lang, useWideLead && idx === 0))
+      .join('');
   }
 
   attachCardHandlers();
@@ -231,8 +231,8 @@ function updateCarousel() {
   }
 
   const single = images.length <= 1;
-  if (prevBtn) prevBtn.hidden = single;
-  if (nextBtn) nextBtn.hidden = single;
+  setVisible(prevBtn, !single);
+  setVisible(nextBtn, !single);
 }
 
 function renderModalContent(project) {
@@ -280,12 +280,12 @@ function renderModalContent(project) {
 
   const hasImages = Array.isArray(project.images) && project.images.length > 0;
   if (hasImages) {
-    if (carouselStage) carouselStage.hidden = false;
-    if (archStage) archStage.hidden = true;
+    setVisible(carouselStage, true);
+    setVisible(archStage, false);
 
     const hasLegacy = Array.isArray(project.legacyImages) && project.legacyImages.length > 0;
     if (versionSwitch) {
-      versionSwitch.hidden = !hasLegacy;
+      setVisible(versionSwitch, hasLegacy);
       versionSwitch.querySelectorAll('.version-btn').forEach((btn) => {
         const isSelected = btn.getAttribute('data-version') === activeVersion;
         btn.setAttribute('aria-pressed', String(isSelected));
@@ -293,8 +293,8 @@ function renderModalContent(project) {
     }
     updateCarousel();
   } else {
-    if (carouselStage) carouselStage.hidden = true;
-    if (archStage) archStage.hidden = false;
+    setVisible(carouselStage, false);
+    setVisible(archStage, true);
 
     const archTag = document.getElementById('modal-arch-tag');
     const archFlow = document.getElementById('modal-arch-flow');
@@ -322,32 +322,52 @@ function renderModalContent(project) {
   const hasDemo = Boolean(project.links && project.links.demo);
 
   if (btnRepo) {
-    btnRepo.hidden = !hasRepo;
+    setVisible(btnRepo, hasRepo);
     if (hasRepo) {
-      btnRepo.href = project.links.repo;
+      btnRepo.setAttribute('href', project.links.repo);
       const lbl = btnRepo.querySelector('.btn-label');
       if (lbl) lbl.textContent = t('modal.btnRepo', lang);
+    } else {
+      btnRepo.removeAttribute('href');
     }
   }
 
   if (btnDemo) {
-    btnDemo.hidden = !hasDemo;
+    setVisible(btnDemo, hasDemo);
     if (hasDemo) {
-      btnDemo.href = project.links.demo;
+      btnDemo.setAttribute('href', project.links.demo);
       const lbl = btnDemo.querySelector('.btn-label');
-      if (lbl) lbl.textContent = t('modal.btnDemo', lang);
+      const demoKey = project.links.demoType === 'site' ? 'modal.btnSite' : 'modal.btnDemo';
+      if (lbl) lbl.textContent = t(demoKey, lang);
+    } else {
+      btnDemo.removeAttribute('href');
     }
   }
 
-  if (actionsWrap) {
-    actionsWrap.hidden = !hasRepo && !hasDemo;
+  setVisible(actionsWrap, hasRepo || hasDemo);
+}
+
+function resetModalLinks() {
+  const actionsWrap = document.getElementById('modal-actions');
+  const btnRepo = document.getElementById('modal-btn-repo');
+  const btnDemo = document.getElementById('modal-btn-demo');
+
+  if (btnRepo) {
+    btnRepo.removeAttribute('href');
+    setVisible(btnRepo, false);
   }
+  if (btnDemo) {
+    btnDemo.removeAttribute('href');
+    setVisible(btnDemo, false);
+  }
+  setVisible(actionsWrap, false);
 }
 
 export function openModal(projectId) {
   const project = PROJECTS.find((p) => p.id === projectId);
   if (!project) return;
 
+  resetModalLinks();
   previousFocus = document.activeElement;
   activeProjectId = projectId;
   activeVersion = 'current';
@@ -375,6 +395,7 @@ export function closeModal() {
   overlay.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   activeProjectId = null;
+  resetModalLinks();
 
   if (previousFocus && typeof previousFocus.focus === 'function') {
     previousFocus.focus();

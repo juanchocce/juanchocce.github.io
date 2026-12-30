@@ -43,8 +43,8 @@ export const PROJECTS = [
       {
         value: "-96.2%",
         label: {
-          es: "Dispersión geográfica Lima (96 -> 3.65 km)",
-          en: "Lima geographic dispersion (96 -> 3.65 km)"
+          es: "Dispersión geográfica Lima (96\u00A0→\u00A03.65\u00A0km)",
+          en: "Lima geographic dispersion (96\u00A0→\u00A03.65\u00A0km)"
         }
       }
     ],
@@ -93,7 +93,8 @@ export const PROJECTS = [
     coverAspect: "16/10",
     links: {
       repo: "https://github.com/juanchocce/MEDTARGETING-MVP",
-      demo: "https://medtargeting-mvp.streamlit.app"
+      demo: "https://medtargeting-mvp.streamlit.app",
+      demoType: "app"
     }
   },
   {
@@ -121,8 +122,8 @@ export const PROJECTS = [
       {
         value: "-97%",
         label: {
-          es: "Tiempo de ingesta (3 días -> 20 min)",
-          en: "Ingestion time (3 days -> 20 min)"
+          es: "Tiempo de ingesta (3\u00A0días\u00A0→\u00A020\u00A0min)",
+          en: "Ingestion time (3\u00A0days\u00A0→\u00A020\u00A0min)"
         }
       },
       {
@@ -161,6 +162,10 @@ export const PROJECTS = [
     ],
     images: [],
     archFlow: ["Veritrade API", "SQL Server ETL", "Tableau Pricing"],
+    archContext: {
+      es: "Monitoreo aduanero y estrategia de precios · Perú & Ecuador",
+      en: "Customs intelligence & pricing strategy · Peru & Ecuador"
+    },
     coverAspect: "16/10",
     links: {
       repo: "https://github.com/juanchocce/Global-Trade-Intelligence-VERITRADE",
@@ -232,6 +237,10 @@ export const PROJECTS = [
     ],
     images: [],
     archFlow: ["SAP ERP (3 años)", "Python Time Series", "3,000+ Farmacias"],
+    archContext: {
+      es: "Demanda, asignación inicial y abastecimiento regional · Alcon",
+      en: "Demand modeling, initial allocation & regional supply · Alcon"
+    },
     coverAspect: "16/10",
     links: {
       repo: null,
@@ -263,15 +272,15 @@ export const PROJECTS = [
       {
         value: "-90%",
         label: {
-          es: "Latencia SQL (5 s -> 500 ms)",
-          en: "SQL latency (5 s -> 500 ms)"
+          es: "Latencia SQL (5\u00A0s\u00A0→\u00A0500\u00A0ms)",
+          en: "SQL latency (5\u00A0s\u00A0→\u00A0500\u00A0ms)"
         }
       },
       {
         value: "-66.7%",
         label: {
-          es: "Auditoría plazos SINOE (3 -> 1 día)",
-          en: "SINOE deadline audit (3 -> 1 day)"
+          es: "Auditoría plazos SINOE (3\u00A0→\u00A01\u00A0día)",
+          en: "SINOE deadline audit (3\u00A0→\u00A01\u00A0day)"
         }
       },
       {
@@ -313,7 +322,8 @@ export const PROJECTS = [
     coverAspect: "16/10",
     links: {
       repo: "https://github.com/juanchocce/poma-asociados",
-      demo: "https://www.pomaabogados.pe"
+      demo: "https://www.pomaabogados.pe",
+      demoType: "site"
     }
   },
   {
@@ -348,8 +358,8 @@ export const PROJECTS = [
       {
         value: "r = 0.9879",
         label: {
-          es: "MAPE mensual 92.89% -> 15.12%",
-          en: "Monthly MAPE 92.89% -> 15.12%"
+          es: "MAPE mensual 92.89%\u00A0→\u00A015.12%",
+          en: "Monthly MAPE 92.89%\u00A0→\u00A015.12%"
         }
       },
       {
@@ -392,7 +402,8 @@ export const PROJECTS = [
     coverAspect: "16/10",
     links: {
       repo: "https://github.com/binnicordova/ai-NASA-hackathon",
-      demo: "https://nasat.space"
+      demo: "https://nasat.space",
+      demoType: "site"
     }
   },
   {
@@ -427,8 +438,8 @@ export const PROJECTS = [
       {
         value: "-99.3%",
         label: {
-          es: "Monte Carlo 100k (4.5 min -> 1.8 s)",
-          en: "100k Monte Carlo (4.5 min -> 1.8 s)"
+          es: "Monte Carlo 100k (4.5\u00A0min\u00A0→\u00A01.8\u00A0s)",
+          en: "100k Monte Carlo (4.5\u00A0min\u00A0→\u00A01.8\u00A0s)"
         }
       },
       {
@@ -444,8 +455,8 @@ export const PROJECTS = [
       en: "Rigorously test whether exploitable patterns or biases exist across 32 years of historical draws up to the 6/53 format, preventing data leakage and overfitting common in naive models."
     },
     architecture: {
-      es: "Pipeline ETL determinista (2,637 filas -> 1,355 sorteos únicos, -48.6% duplicados), auditoría Chi-Cuadrado (p = 0.9825), Entropía de Shannon (99.71%) y prueba de Falacia del Jugador (r = +0.00064). Laboratorio Walk-Forward anti-leakage (.shift(1)) comparando XGBoost, Random Forest, LogReg, MLPClassifier (35 épocas) y Bayes Beta-Binomial, expuesto en FastAPI + Streamlit.",
-      en: "Deterministic ETL pipeline (2,637 rows -> 1,355 unique draws, -48.6% duplicates), Chi-Square audit (p = 0.9825), Shannon Entropy (99.71%), and Gambler's Fallacy test (r = +0.00064). Anti-leakage (.shift(1)) Walk-Forward lab comparing XGBoost, Random Forest, LogReg, MLPClassifier (35 epochs), and Beta-Binomial Bayes, served via FastAPI + Streamlit."
+      es: "Pipeline ETL determinista (2,637 filas\u00A0→\u00A01,355 sorteos únicos, -48.6% duplicados), auditoría Chi-Cuadrado (p = 0.9825), Entropía de Shannon (99.71%) y prueba de Falacia del Jugador (r = +0.00064). Laboratorio Walk-Forward anti-leakage (.shift(1)) comparando XGBoost, Random Forest, LogReg, MLPClassifier (35 épocas) y Bayes Beta-Binomial, expuesto en FastAPI + Streamlit.",
+      en: "Deterministic ETL pipeline (2,637 rows\u00A0→\u00A01,355 unique draws, -48.6% duplicates), Chi-Square audit (p = 0.9825), Shannon Entropy (99.71%), and Gambler's Fallacy test (r = +0.00064). Anti-leakage (.shift(1)) Walk-Forward lab comparing XGBoost, Random Forest, LogReg, MLPClassifier (35 epochs), and Beta-Binomial Bayes, served via FastAPI + Streamlit."
     },
     impact: {
       es: "Demostración empírica de aleatoriedad justa sin sesgos predictivos, aceleración de 100,000 simulaciones Monte Carlo vectorizadas de 4.5 min a 1.8 s (-99.3%) y suite reproducible con 39/39 tests en solo 0.19 MB.",
@@ -461,23 +472,24 @@ export const PROJECTS = [
       "Pytest"
     ],
     images: [
+      "assets/img/projects/tinka-analytics/08.webp",
+      "assets/img/projects/tinka-analytics/10.webp",
+      "assets/img/projects/tinka-analytics/03.webp",
+      "assets/img/projects/tinka-analytics/05.webp",
+      "assets/img/projects/tinka-analytics/11.webp",
       "assets/img/projects/tinka-analytics/01.webp",
       "assets/img/projects/tinka-analytics/02.webp",
-      "assets/img/projects/tinka-analytics/03.webp",
       "assets/img/projects/tinka-analytics/04.webp",
-      "assets/img/projects/tinka-analytics/05.webp",
       "assets/img/projects/tinka-analytics/06.webp",
       "assets/img/projects/tinka-analytics/07.webp",
-      "assets/img/projects/tinka-analytics/08.webp",
       "assets/img/projects/tinka-analytics/09.webp",
-      "assets/img/projects/tinka-analytics/10.webp",
-      "assets/img/projects/tinka-analytics/11.webp",
       "assets/img/projects/tinka-analytics/12.webp"
     ],
     coverAspect: "16/10",
     links: {
       repo: "https://github.com/juanchocce/Tinka-Analytics-Decoding-Patterns",
-      demo: "https://tinka-analytics.streamlit.app"
+      demo: "https://tinka-analytics.streamlit.app",
+      demoType: "app"
     }
   },
   {
@@ -545,17 +557,17 @@ export const PROJECTS = [
       "AppTest"
     ],
     images: [
-      "assets/img/projects/peru-sismos/01.webp",
-      "assets/img/projects/peru-sismos/02.webp",
-      "assets/img/projects/peru-sismos/03.webp",
+      "assets/img/projects/peru-sismos/06.webp",
       "assets/img/projects/peru-sismos/04.webp",
       "assets/img/projects/peru-sismos/05.webp",
-      "assets/img/projects/peru-sismos/06.webp",
       "assets/img/projects/peru-sismos/07.webp",
       "assets/img/projects/peru-sismos/08.webp",
       "assets/img/projects/peru-sismos/09.webp",
       "assets/img/projects/peru-sismos/10.webp",
-      "assets/img/projects/peru-sismos/11.webp"
+      "assets/img/projects/peru-sismos/11.webp",
+      "assets/img/projects/peru-sismos/01.webp",
+      "assets/img/projects/peru-sismos/02.webp",
+      "assets/img/projects/peru-sismos/03.webp"
     ],
     coverAspect: "16/10",
     links: {
@@ -588,12 +600,12 @@ export const PROJECTS = [
       {
         value: "-80%",
         label: {
-          es: "Entrega de reportes (5 días -> 1 día)",
-          en: "Report delivery (5 days -> 1 day)"
+          es: "Entrega de reportes (5\u00A0días\u00A0→\u00A01\u00A0día)",
+          en: "Report delivery (5\u00A0days\u00A0→\u00A01\u00A0day)"
         }
       },
       {
-        value: "12.4% -> 0.6%",
+        value: "12.4%\u00A0→\u00A00.6%",
         label: {
           es: "Tasa de error tras depuración (95%)",
           en: "Error rate after cleansing (95%)"
@@ -669,8 +681,8 @@ export const PROJECTS = [
       {
         value: "-96%",
         label: {
-          es: "Latencia agregación (18 s -> 650 ms)",
-          en: "Aggregation latency (18 s -> 650 ms)"
+          es: "Latencia agregación (18\u00A0s\u00A0→\u00A0650\u00A0ms)",
+          en: "Aggregation latency (18\u00A0s\u00A0→\u00A0650\u00A0ms)"
         }
       },
       {
@@ -738,7 +750,7 @@ export const PROJECTS = [
         }
       },
       {
-        value: "15% -> < 2%",
+        value: "15%\u00A0→\u00A0<\u00A02%",
         label: {
           es: "Quiebres en +150 SKUs controlados",
           en: "Stockouts across 150+ tracked SKUs"
@@ -747,8 +759,8 @@ export const PROJECTS = [
       {
         value: "-77.8%",
         label: {
-          es: "Cierre de caja y margen (45 -> 10 min)",
-          en: "Daily cash & margin close (45 -> 10 min)"
+          es: "Cierre de caja y margen (45\u00A0→\u00A010\u00A0min)",
+          en: "Daily cash & margin close (45\u00A0→\u00A010\u00A0min)"
         }
       }
     ],
@@ -813,8 +825,8 @@ export const PROJECTS = [
       {
         value: "-93.8%",
         label: {
-          es: "Liquidación mensual (4 h -> 15 min)",
-          en: "Monthly settlement (4 h -> 15 min)"
+          es: "Liquidación mensual (4\u00A0h\u00A0→\u00A015\u00A0min)",
+          en: "Monthly settlement (4\u00A0h\u00A0→\u00A015\u00A0min)"
         }
       },
       {
@@ -854,6 +866,10 @@ export const PROJECTS = [
     ],
     images: [],
     archFlow: ["Submedidores kWh + IGV 18%", "FastAPI + PostgreSQL", "Liquidación Chart.js"],
+    archContext: {
+      es: "Prorrateo automático de servicios · 8 propiedades y +30 inquilinos",
+      en: "Automated utility proration · 8 properties & 30+ tenants"
+    },
     coverAspect: "16/10",
     links: {
       repo: null,
